@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { Candidate, TestSubmission, Question } from "@/types/iq-test";
 import { iqQuestions } from "@/data/iq-questions";
@@ -20,12 +19,10 @@ export const useTestState = () => {
 
   useEffect(() => {
     if (candidate.role) {
-      // Filter cultural questions for the specific role
       const roleSpecificCulturalQuestions = culturalQuestions.filter(
         q => q.forRoles?.includes(candidate.role)
       );
       
-      // Combine all question types
       const combined = [
         ...iqQuestions,
         ...eqQuestions,
@@ -69,7 +66,6 @@ export const useTestState = () => {
   const calculateScore = (): number => {
     let calculatedScore = 0;
     
-    // Only calculate scores for multiple-choice questions with correct answers
     allQuestions.forEach(question => {
       const userAnswer = answers[question.id];
       if (typeof userAnswer === 'number' && 
@@ -102,7 +98,6 @@ export const useTestState = () => {
     console.log("Submission data:", submission);
 
     try {
-      // Save to Supabase
       const { error: supabaseError } = await supabase
         .from('iq_test_submissions')
         .insert({
@@ -127,7 +122,6 @@ export const useTestState = () => {
         console.log("Test results saved to database successfully");
       }
 
-      // Send email with test results
       const response = await sendTestResultsEmail(submission, sendFullAnswers);
       
       if (response.ok) {
@@ -153,7 +147,6 @@ export const useTestState = () => {
       });
     }
     
-    // Skip results screen and go directly to thank you
     setCurrentStep("thankyou");
   };
 

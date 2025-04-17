@@ -14,7 +14,10 @@ export type Database = {
           answers: Json
           candidate_age: number
           candidate_name: string
+          candidate_role: string | null
           id: string
+          iq_questions: number | null
+          iq_score: number | null
           score: number
           submitted_at: string
           total_questions: number
@@ -23,7 +26,10 @@ export type Database = {
           answers: Json
           candidate_age: number
           candidate_name: string
+          candidate_role?: string | null
           id?: string
+          iq_questions?: number | null
+          iq_score?: number | null
           score: number
           submitted_at?: string
           total_questions: number
@@ -32,7 +38,10 @@ export type Database = {
           answers?: Json
           candidate_age?: number
           candidate_name?: string
+          candidate_role?: string | null
           id?: string
+          iq_questions?: number | null
+          iq_score?: number | null
           score?: number
           submitted_at?: string
           total_questions?: number
