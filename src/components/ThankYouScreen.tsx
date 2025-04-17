@@ -22,16 +22,16 @@ const ThankYouScreen: React.FC = () => {
           </p>
           
           <div className="flex justify-center space-x-6 mt-8">
-            {/* Placeholder for company logos - replace with actual logos */}
-            <div className="w-24 h-12 bg-gray-200 flex items-center justify-center rounded">
-              <span className="text-gray-500 text-xs">Consultwise</span>
-            </div>
-            <div className="w-24 h-12 bg-gray-200 flex items-center justify-center rounded">
-              <span className="text-gray-500 text-xs">The Migration</span>
-            </div>
-            <div className="w-24 h-12 bg-gray-200 flex items-center justify-center rounded">
-              <span className="text-gray-500 text-xs">Studywise</span>
-            </div>
+            <img 
+              src="/logos/the-migration.png" 
+              alt="The Migration Logo" 
+              className="w-24 h-12 object-contain hover:scale-105 transition-transform"
+            />
+            <img 
+              src="/logos/studywise.png" 
+              alt="Studywise Logo" 
+              className="w-24 h-12 object-contain hover:scale-105 transition-transform"
+            />
           </div>
         </CardContent>
       </Card>

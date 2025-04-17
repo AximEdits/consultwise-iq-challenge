@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,16 +37,16 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart }) => {
   return (
     <div className="container mx-auto px-4 py-8 flex flex-col items-center justify-center min-h-screen animate-fade-in">
       <div className="flex justify-center space-x-6 mb-8">
-        {/* Placeholder for company logos - replace with actual logos */}
-        <div className="w-32 h-16 bg-gray-200 flex items-center justify-center rounded">
-          <span className="text-gray-500 text-sm">Consultwise Logo</span>
-        </div>
-        <div className="w-32 h-16 bg-gray-200 flex items-center justify-center rounded">
-          <span className="text-gray-500 text-sm">The Migration Logo</span>
-        </div>
-        <div className="w-32 h-16 bg-gray-200 flex items-center justify-center rounded">
-          <span className="text-gray-500 text-sm">Studywise Logo</span>
-        </div>
+        <img 
+          src="/logos/the-migration.png" 
+          alt="The Migration Logo" 
+          className="w-32 h-16 object-contain hover:scale-105 transition-transform"
+        />
+        <img 
+          src="/logos/studywise.png" 
+          alt="Studywise Logo" 
+          className="w-32 h-16 object-contain hover:scale-105 transition-transform"
+        />
       </div>
 
       <Card className="w-full max-w-md shadow-lg">
