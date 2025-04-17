@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import StartScreen from "./StartScreen";
 import TestScreen from "./TestScreen";
@@ -8,7 +7,6 @@ import { questions } from "@/data/questions";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "./ui/button";
-import { Link } from "react-router-dom";
 
 const IQTestContainer: React.FC = () => {
   const [currentStep, setCurrentStep] = useState<"start" | "test" | "thankyou">("start");
@@ -140,14 +138,6 @@ const IQTestContainer: React.FC = () => {
       )}
       
       {currentStep === "thankyou" && <ThankYouScreen />}
-      
-      <div className="container mx-auto px-4 py-4 mt-auto">
-        <div className="flex justify-center">
-          <Button asChild variant="outline" className="text-sm">
-            <Link to="/answers">View Answer Sheet</Link>
-          </Button>
-        </div>
-      </div>
     </div>
   );
 };
