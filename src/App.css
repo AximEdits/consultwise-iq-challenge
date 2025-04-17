@@ -44,7 +44,7 @@
 
 /* Global cursor styles */
 html {
-  cursor: none;
+  cursor: auto;
 }
 
 body {
@@ -53,28 +53,22 @@ body {
   background-image: linear-gradient(135deg, #f5f9fa 0%, #d9f0f5 100%);
 }
 
-/* Hide default cursor on interactive elements */
+/* Reset cursor styles to default */
 button, 
 a,
 input,
 select,
 textarea,
 label {
-  cursor: none;
+  cursor: auto;
 }
 
-/* Hide cursor effects on mobile/touch devices */
-@media (max-width: 768px) {
-  html {
-    cursor: auto;
-  }
-  
-  button, 
-  a,
-  input,
-  select,
-  textarea,
-  label {
-    cursor: auto;
-  }
+/* Animation for fade-in effect */
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-in-out forwards;
 }
