@@ -31,35 +31,6 @@ export const eqQuestions: Question[] = [
     text: "When faced with a high-pressure deadline, how do you manage stress while maintaining quality work?",
     questionType: 'eq',
     responseType: 'text'
-  },
-  {
-    id: 106,
-    text: "Describe a situation where you had to adapt your communication style to effectively work with someone different from you.",
-    questionType: 'eq',
-    responseType: 'text'
-  },
-  {
-    id: 107,
-    text: "How do you maintain emotional balance when dealing with multiple competing priorities?",
-    questionType: 'eq',
-    responseType: 'text'
-  },
-  {
-    id: 108,
-    text: "Describe a time when you helped resolve a conflict between team members. What was your approach?",
-    questionType: 'eq',
-    responseType: 'text'
-  },
-  {
-    id: 109,
-    text: "How do you establish and maintain trust with your colleagues and stakeholders?",
-    questionType: 'eq',
-    responseType: 'text'
-  },
-  {
-    id: 110,
-    text: "Describe a situation where empathy helped you solve a business problem or improve a working relationship.",
-    questionType: 'eq',
-    responseType: 'text'
   }
 ];
+
