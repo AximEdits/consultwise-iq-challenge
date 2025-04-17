@@ -135,9 +135,9 @@ const TestScreen: React.FC<TestScreenProps> = ({
                   }`}
                   onClick={() => handleSelectOption(index)}
                 >
-                  <div className="flex items-center">
+                  <div className="flex items-start">
                     <div
-                      className={`w-6 h-6 rounded-full border flex items-center justify-center mr-3 transition-all ${
+                      className={`w-6 h-6 rounded-full border flex items-center justify-center mr-3 transition-all mt-1 ${
                         selectedOption === index
                           ? "bg-consultwise-primary border-consultwise-primary scale-110"
                           : "border-gray-400"
@@ -147,7 +147,7 @@ const TestScreen: React.FC<TestScreenProps> = ({
                         <div className="w-3 h-3 rounded-full bg-white animate-scale-in" />
                       )}
                     </div>
-                    <span>{option}</span>
+                    <span className="text-sm">{option}</span>
                   </div>
                 </div>
               ))}
@@ -156,6 +156,12 @@ const TestScreen: React.FC<TestScreenProps> = ({
 
           {currentQuestion.responseType === 'text' && (
             <div className="space-y-2">
+              <p className="text-sm text-gray-600 mb-2">
+                Please provide your answer in the text area below.
+                {currentQuestion.id >= 216 && currentQuestion.id <= 218 && (
+                  <span> (Try to keep your response between 30-100 words)</span>
+                )}
+              </p>
               <Textarea 
                 placeholder="Type your answer here..." 
                 value={textAnswer}

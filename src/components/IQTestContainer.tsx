@@ -72,10 +72,13 @@ const IQTestContainer: React.FC = () => {
   const calculateScore = (): number => {
     let calculatedScore = 0;
     
-    // Only calculate scores for IQ questions with multiple choice
-    iqQuestions.forEach(question => {
+    // Only calculate scores for multiple-choice questions with correct answers
+    allQuestions.forEach(question => {
       const userAnswer = answers[question.id];
-      if (typeof userAnswer === 'number' && question.correctAnswer === userAnswer) {
+      if (typeof userAnswer === 'number' && 
+          question.responseType === 'multiple-choice' && 
+          question.correctAnswer !== undefined &&
+          question.correctAnswer === userAnswer) {
         calculatedScore++;
       }
     });
