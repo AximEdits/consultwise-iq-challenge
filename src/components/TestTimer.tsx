@@ -20,8 +20,8 @@ const TestTimer: React.FC<TestTimerProps> = ({ timeRemaining, isActive }) => {
     };
   }, [timeRemaining]);
 
-  // Calculate percentage of time remaining (30 minutes = 1800 seconds)
-  const percentageRemaining = (timeRemaining / 1800) * 100;
+  // Calculate percentage of time remaining (20 minutes = 1200 seconds)
+  const percentageRemaining = (timeRemaining / 1200) * 100;
   
   // Determine the color of the progress bar based on time remaining
   const progressColor = useMemo(() => {

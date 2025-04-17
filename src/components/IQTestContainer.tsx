@@ -15,7 +15,7 @@ const IQTestContainer: React.FC = () => {
   const [currentStep, setCurrentStep] = useState<"start" | "test" | "thankyou">("start");
   const [candidate, setCandidate] = useState<Candidate>({ name: "", age: 0 });
   const [answers, setAnswers] = useState<Record<number, number>>({});
-  const [timeRemaining, setTimeRemaining] = useState<number>(30 * 60); // 30 minutes in seconds
+  const [timeRemaining, setTimeRemaining] = useState<number>(20 * 60); // 20 minutes in seconds
   const [timerActive, setTimerActive] = useState<boolean>(false);
   const { toast } = useToast();
 

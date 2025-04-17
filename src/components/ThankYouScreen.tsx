@@ -23,24 +23,19 @@ const ThankYouScreen: React.FC = () => {
           
           <div className="flex justify-center space-x-6 mt-8">
             <img 
-              src="/logos/the-migration.webp" 
-              alt="The Migration Logo" 
-              className="w-24 h-12 object-contain hover:scale-105 transition-transform"
-              onError={(e) => {
-                const imgElement = e.target as HTMLImageElement;
-                imgElement.onerror = null; // Prevent infinite error loop
-                imgElement.src = 'https://placehold.co/200x100?text=The+Migration';
-              }}
+              src="/lovable-uploads/56ee02ec-3042-4e0d-81a3-ed3b4fb437f7.png" 
+              alt="ConsultWise Logo" 
+              className="h-12 object-contain hover:scale-105 transition-transform"
             />
             <img 
-              src="/logos/studywise.webp" 
-              alt="Studywise Logo" 
-              className="w-24 h-12 object-contain hover:scale-105 transition-transform"
-              onError={(e) => {
-                const imgElement = e.target as HTMLImageElement;
-                imgElement.onerror = null; // Prevent infinite error loop
-                imgElement.src = 'https://placehold.co/200x100?text=Studywise';
-              }}
+              src="/lovable-uploads/5b8b8c36-fdb2-4124-b8e9-6d7d0233fa7d.png" 
+              alt="Education Logo" 
+              className="h-12 object-contain hover:scale-105 transition-transform"
+            />
+            <img 
+              src="/lovable-uploads/2973cf3f-edce-4e50-87ce-2e351b818bc0.png" 
+              alt="Migration Logo" 
+              className="h-12 object-contain hover:scale-105 transition-transform"
             />
           </div>
         </CardContent>
