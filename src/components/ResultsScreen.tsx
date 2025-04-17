@@ -87,11 +87,17 @@ const ResultsScreen: React.FC<ResultsScreenProps> = ({
                 config={{
                   correct: {
                     label: "Correct",
-                    theme: { light: "#22c55e" },
+                    theme: { 
+                      light: "#22c55e",
+                      dark: "#22c55e"  // Adding the missing dark property
+                    },
                   },
                   incorrect: {
                     label: "Incorrect",
-                    theme: { light: "#ef4444" },
+                    theme: { 
+                      light: "#ef4444",
+                      dark: "#ef4444"  // Adding the missing dark property
+                    },
                   },
                 }}
                 className="h-64"
