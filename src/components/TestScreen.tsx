@@ -158,7 +158,7 @@ const TestScreen: React.FC<TestScreenProps> = ({
             <div className="space-y-2">
               <p className="text-sm text-gray-600 mb-2">
                 Please provide your answer in the text area below.
-                {currentQuestion.id >= 216 && currentQuestion.id <= 218 && (
+                {currentQuestion.id >= 224 && currentQuestion.id <= 226 && (
                   <span> (Try to keep your response between 30-100 words)</span>
                 )}
               </p>

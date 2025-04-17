@@ -73,10 +73,38 @@ export const culturalQuestions: Question[] = [
     correctAnswer: 2, // C is the correct answer (index 2)
     forRoles: ['Executive']
   },
+  {
+    id: 206,
+    text: "If you feel your performance is dropping due to the nature of the task, what should you do?",
+    questionType: 'cultural',
+    responseType: 'multiple-choice',
+    options: [
+      "I would choose to halt any further progress on the task until it is formally reassigned, regardless of its urgency or importance, placing the responsibility on management to find an alternative solution",
+      "I would intermittently work on the task at a slower pace, balancing it with other responsibilities to avoid burnout, even if it means delaying the completion of the task beyond expected timelines",
+      "I would deprioritize the task entirely, focusing my efforts on more engaging and stimulating work, even if it means neglecting a potentially critical responsibility",
+      "I would proactively engage with my manager to discuss potential efficiencies or process improvements, aiming to enhance productivity and streamline the task while ensuring its timely and effective completion"
+    ],
+    correctAnswer: 3, // D is the correct answer (index 3)
+    forRoles: ['Executive']
+  },
+  {
+    id: 207,
+    text: "If your manager suggests additional training to prevent future errors, how would you respond?",
+    questionType: 'cultural',
+    responseType: 'multiple-choice',
+    options: [
+      "I would willingly accept the training, viewing it as an opportunity to enhance my skills and knowledge, regardless of the circumstances that led to the suggestion, recognizing that continuous learning contributes to both personal and professional growth",
+      "I would decline the training, believing that since the issue was not entirely my fault, the additional training is unnecessary and unjustified, potentially missing an opportunity for improvement",
+      "I would propose that another team member might benefit more from the training than I would, subtly shifting the focus away from myself and suggesting that my performance does not warrant further development in that area",
+      "I would disregard the recommendation for training and continue with my work as usual, choosing not to address the feedback or seek opportunities for growth, despite the potential benefits that training could provide"
+    ],
+    correctAnswer: 0, // A is the correct answer (index 0)
+    forRoles: ['Executive']
+  },
   
   // Leadership Role Cultural Questions
   {
-    id: 206,
+    id: 208,
     text: "Can you tell me about a time when you had multiple tasks with tight deadlines? How did you prioritize and ensure everything was completed accurately?",
     questionType: 'cultural',
     responseType: 'multiple-choice',
@@ -90,7 +118,7 @@ export const culturalQuestions: Question[] = [
     forRoles: ['Lead']
   },
   {
-    id: 207,
+    id: 209,
     text: "Describe a situation where you made a mistake at work. What did you do to address it?",
     questionType: 'cultural',
     responseType: 'multiple-choice',
@@ -104,7 +132,7 @@ export const culturalQuestions: Question[] = [
     forRoles: ['Lead']
   },
   {
-    id: 208,
+    id: 210,
     text: "Can you give an example of how you've developed a team member or helped them grow in their role?",
     questionType: 'cultural',
     responseType: 'multiple-choice',
@@ -118,7 +146,7 @@ export const culturalQuestions: Question[] = [
     forRoles: ['Lead']
   },
   {
-    id: 209,
+    id: 211,
     text: "A new client is struggling to understand your company's processes. What is your approach?",
     questionType: 'cultural',
     responseType: 'multiple-choice',
@@ -132,7 +160,7 @@ export const culturalQuestions: Question[] = [
     forRoles: ['Lead']
   },
   {
-    id: 210,
+    id: 212,
     text: "You receive an opportunity for a challenging project outside your expertise. What is your response?",
     questionType: 'cultural',
     responseType: 'multiple-choice',
@@ -145,10 +173,38 @@ export const culturalQuestions: Question[] = [
     correctAnswer: 3, // D is the correct answer (index 3)
     forRoles: ['Lead']
   },
+  {
+    id: 213,
+    text: "How do you encourage a culture of continuous learning in your team?",
+    questionType: 'cultural',
+    responseType: 'multiple-choice',
+    options: [
+      "I would actively foster a culture of continuous learning by providing consistent mentorship, sharing relevant learning resources, and encouraging team members to develop new skills, ensuring they feel supported and motivated to enhance their professional capabilities",
+      "I would adopt a more hands-off approach by allowing employees to independently seek out learning opportunities, trusting them to take ownership of their personal development without structured guidance or support",
+      "I would prioritize achieving immediate results over long-term growth, focusing solely on performance metrics and project outcomes rather than investing time and effort in nurturing the continuous learning and development of team members",
+      "I would avoid dedicating time and resources to employee training, viewing it as a time-consuming process that could detract from day-to-day operational efficiency, despite the potential long-term benefits of upskilling the team"
+    ],
+    correctAnswer: 0, // A is the correct answer (index 0)
+    forRoles: ['Lead']
+  },
+  {
+    id: 214,
+    text: "How do you handle conflicts within your team? Can you give an example?",
+    questionType: 'cultural',
+    responseType: 'multiple-choice',
+    options: [
+      "I prefer to avoid direct involvement in team conflicts, choosing to let team members resolve their issues independently, even if this approach risks prolonging disagreements or affecting team morale due to a lack of active mediation",
+      "I tend to take sides in conflicts based on the experience level or perceived value of the team members involved, which, while potentially resolving the issue quickly, may also lead to feelings of bias or resentment within the team",
+      "I address conflicts by fostering open communication between team members, actively listening to both perspectives, and facilitating a dialogue to find a mutually beneficial solution. For example, I once mediated a disagreement over project responsibilities by clarifying individual roles and expectations, which ultimately improved collaboration and strengthened team dynamics",
+      "I manage conflicts by unilaterally imposing my decision without consulting the team, prioritizing efficiency over open discussion, which may resolve the issue swiftly but could also limit team members' sense of inclusion and ownership in the resolution process"
+    ],
+    correctAnswer: 2, // C is the correct answer (index 2)
+    forRoles: ['Lead']
+  },
   
   // Manager Role Cultural Questions
   {
-    id: 211,
+    id: 215,
     text: "Your company implements a new client service model, but your team resists the change. What do you do?",
     questionType: 'cultural',
     responseType: 'multiple-choice',
@@ -162,7 +218,7 @@ export const culturalQuestions: Question[] = [
     forRoles: ['Manager']
   },
   {
-    id: 212,
+    id: 216,
     text: "What do you do when you realize you need to improve in a specific area?",
     questionType: 'cultural',
     responseType: 'multiple-choice',
@@ -176,7 +232,7 @@ export const culturalQuestions: Question[] = [
     forRoles: ['Manager']
   },
   {
-    id: 213,
+    id: 217,
     text: "How would you handle a critical situation where a key client expresses dissatisfaction with your team's service?",
     questionType: 'cultural',
     responseType: 'multiple-choice',
@@ -190,7 +246,7 @@ export const culturalQuestions: Question[] = [
     forRoles: ['Manager']
   },
   {
-    id: 214,
+    id: 218,
     text: "As a manager in a critical role, how do you handle multiple high-stake tasks with tight deadlines while ensuring team efficiency and project accuracy?",
     questionType: 'cultural',
     responseType: 'multiple-choice',
@@ -204,7 +260,7 @@ export const culturalQuestions: Question[] = [
     forRoles: ['Manager']
   },
   {
-    id: 215,
+    id: 219,
     text: "As a manager, describe a time when you made a critical mistake at work. How did you address and resolve it to maintain team trust and project success?",
     questionType: 'cultural',
     responseType: 'multiple-choice',
@@ -217,32 +273,39 @@ export const culturalQuestions: Question[] = [
     correctAnswer: 3, // D is the correct answer (index 3)
     forRoles: ['Manager']
   },
+  {
+    id: 220,
+    text: "As a manager, how do you handle conflicts within your team, especially when it impacts project outcomes? Can you provide an example?",
+    questionType: 'cultural',
+    responseType: 'multiple-choice',
+    options: [
+      "I would avoid directly addressing the conflict, hoping that it resolves on its own over time, which could risk escalating tensions, affecting team morale, and jeopardizing project outcomes due to unresolved issues",
+      "I would take sides based on personal preferences or biases without thoroughly considering the overall team dynamics, potentially creating further division within the team and undermining fairness, collaboration, and trust",
+      "I would address the conflict directly by facilitating open and respectful communication between team members, actively listening to all perspectives, mediating a fair and balanced resolution, and ensuring that the team remains focused on shared objectives and project success despite the initial disagreement",
+      "I would implement a solution independently without consulting the involved parties, which might resolve the issue temporarily but could risk further tension and dissatisfaction within the team due to a lack of inclusivity and mutual understanding"
+    ],
+    correctAnswer: 2, // C is the correct answer (index 2)
+    forRoles: ['Manager']
+  },
+  {
+    id: 221,
+    text: "As a manager, how do you foster a culture of continuous learning within your team to ensure ongoing development and high performance?",
+    questionType: 'cultural',
+    responseType: 'multiple-choice',
+    options: [
+      "I would provide minimal training and expect the team to learn independently without offering structured support or resources, which could hinder their development and limit opportunities for growth within the organization",
+      "I would actively promote a culture of continuous learning by encouraging regular knowledge-sharing sessions, providing access to relevant training resources, supporting professional development opportunities such as workshops and certifications, and recognizing and rewarding team members who take the initiative to pursue growth, thereby fostering an environment of ongoing development and high performance",
+      "I would focus solely on immediate tasks and short-term project goals, deprioritizing learning and development initiatives, which could limit the team's potential for innovation, skill enhancement, and long-term success",
+      "I would discourage team members from spending time on learning and development due to workload concerns, potentially stifling creativity, growth, and overall team engagement in the pursuit of continuous improvement"
+    ],
+    correctAnswer: 1, // B is the correct answer (index 1)
+    forRoles: ['Manager']
+  },
   
-  // Text-based questions for all roles
+  // Shared questions for all roles - Social Media Participation
   {
-    id: 216,
-    text: "Can you tell me about a new skill or knowledge area you've recently learned and how it has impacted your work?",
-    questionType: 'cultural',
-    responseType: 'text',
-    forRoles: ['Executive', 'Lead', 'Manager']
-  },
-  {
-    id: 217,
-    text: "What are your long-term career goals, and what steps are you currently taking to achieve them?",
-    questionType: 'cultural',
-    responseType: 'text',
-    forRoles: ['Executive', 'Lead', 'Manager']
-  },
-  {
-    id: 218,
-    text: "Describe your personality.",
-    questionType: 'cultural',
-    responseType: 'text',
-    forRoles: ['Executive', 'Lead', 'Manager']
-  },
-  {
-    id: 219,
-    text: "In today's digital age, how would you approach participating in company social media content initiatives?",
+    id: 222,
+    text: "In today's digital age, employee participation in company social media content plays a significant role in enhancing brand presence and fostering trust with clients. How would you approach participating in such initiatives?",
     questionType: 'cultural',
     responseType: 'multiple-choice',
     options: [
@@ -254,8 +317,8 @@ export const culturalQuestions: Question[] = [
     forRoles: ['Executive', 'Lead', 'Manager']
   },
   {
-    id: 220,
-    text: "If the company plans to create social media videos highlighting employee experiences, how would you respond if asked to participate?",
+    id: 223,
+    text: "In a scenario where the company plans to create a series of social media videos highlighting employee experiences, how would you respond if asked to participate, considering the potential impact on both your professional image and the company's brand?",
     questionType: 'cultural',
     responseType: 'multiple-choice',
     options: [
@@ -264,6 +327,29 @@ export const culturalQuestions: Question[] = [
       "I would be open to participating, provided I have clear communication and preparation to ensure alignment with the company's vision",
       "I would eagerly participate, recognizing the opportunity to enhance both my personal brand and the company's reputation through authentic engagement"
     ],
+    forRoles: ['Executive', 'Lead', 'Manager']
+  },
+  
+  // Text-based questions for all roles
+  {
+    id: 224,
+    text: "Can you tell me about a new skill or knowledge area you've recently learned and how it has impacted your work?",
+    questionType: 'cultural',
+    responseType: 'text',
+    forRoles: ['Executive', 'Lead', 'Manager']
+  },
+  {
+    id: 225,
+    text: "What are your long-term career goals, and what steps are you currently taking to achieve them?",
+    questionType: 'cultural',
+    responseType: 'text',
+    forRoles: ['Executive', 'Lead', 'Manager']
+  },
+  {
+    id: 226,
+    text: "Describe your personality.",
+    questionType: 'cultural',
+    responseType: 'text',
     forRoles: ['Executive', 'Lead', 'Manager']
   }
 ];
