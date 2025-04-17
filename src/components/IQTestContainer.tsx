@@ -3,20 +3,41 @@ import React, { useState, useEffect } from "react";
 import StartScreen from "./StartScreen";
 import TestScreen from "./TestScreen";
 import ThankYouScreen from "./ThankYouScreen";
-import { Candidate, TestSubmission } from "@/types/iq-test";
-import { questions } from "@/data/questions";
+import ResultsScreen from "./ResultsScreen";
+import { Candidate, TestSubmission, Question } from "@/types/iq-test";
+import { iqQuestions } from "@/data/iq-questions";
+import { eqQuestions } from "@/data/eq-questions";
+import { culturalQuestions } from "@/data/cultural-questions";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { Button } from "./ui/button";
 import TestTimer from "./TestTimer";
 
 const IQTestContainer: React.FC = () => {
   const [currentStep, setCurrentStep] = useState<"start" | "test" | "thankyou">("start");
-  const [candidate, setCandidate] = useState<Candidate>({ name: "", age: 0 });
-  const [answers, setAnswers] = useState<Record<number, number>>({});
-  const [timeRemaining, setTimeRemaining] = useState<number>(20 * 60); // 20 minutes in seconds
+  const [candidate, setCandidate] = useState<Candidate>({ name: "", age: 0, role: "Executive" });
+  const [answers, setAnswers] = useState<Record<number, number | string>>({});
+  const [timeRemaining, setTimeRemaining] = useState<number>(45 * 60); // 45 minutes in seconds
   const [timerActive, setTimerActive] = useState<boolean>(false);
+  const [allQuestions, setAllQuestions] = useState<Question[]>([]);
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (candidate.role) {
+      // Filter cultural questions for the specific role
+      const roleSpecificCulturalQuestions = culturalQuestions.filter(
+        q => q.forRoles?.includes(candidate.role)
+      );
+      
+      // Combine all question types
+      const combined = [
+        ...iqQuestions,
+        ...eqQuestions,
+        ...roleSpecificCulturalQuestions
+      ];
+      
+      setAllQuestions(combined);
+    }
+  }, [candidate.role]);
 
   useEffect(() => {
     if (!timerActive) return;
@@ -41,19 +62,20 @@ const IQTestContainer: React.FC = () => {
     setTimerActive(true);
   };
 
-  const handleAnswer = (questionId: number, answerIndex: number) => {
+  const handleAnswer = (questionId: number, answer: number | string) => {
     setAnswers((prev) => ({
       ...prev,
-      [questionId]: answerIndex,
+      [questionId]: answer,
     }));
   };
 
   const calculateScore = (): number => {
     let calculatedScore = 0;
     
-    Object.entries(answers).forEach(([questionId, answerIndex]) => {
-      const question = questions.find(q => q.id === parseInt(questionId));
-      if (question && question.correctAnswer === answerIndex) {
+    // Only calculate scores for IQ questions with multiple choice
+    iqQuestions.forEach(question => {
+      const userAnswer = answers[question.id];
+      if (typeof userAnswer === 'number' && question.correctAnswer === userAnswer) {
         calculatedScore++;
       }
     });
@@ -64,7 +86,8 @@ const IQTestContainer: React.FC = () => {
   const handleSubmitTest = async () => {
     setTimerActive(false);
     const calculatedScore = calculateScore();
-    const percentage = Math.round((calculatedScore / questions.length) * 100);
+    const iqQuestionCount = iqQuestions.length;
+    const percentage = Math.round((calculatedScore / iqQuestionCount) * 100);
     
     const submission: TestSubmission = {
       candidate,
@@ -82,9 +105,12 @@ const IQTestContainer: React.FC = () => {
         .insert({
           candidate_name: candidate.name,
           candidate_age: candidate.age,
+          candidate_role: candidate.role,
           answers: answers,
           score: calculatedScore,
-          total_questions: questions.length,
+          total_questions: allQuestions.length,
+          iq_score: calculatedScore,
+          iq_questions: iqQuestionCount
         });
 
       if (supabaseError) {
@@ -105,10 +131,11 @@ const IQTestContainer: React.FC = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          subject: `IQ Test Results for ${candidate.name}`,
+          subject: `Assessment Results for ${candidate.name} (${candidate.role})`,
           name: candidate.name,
           age: candidate.age,
-          score: `${calculatedScore}/${questions.length} (${percentage}%)`,
+          role: candidate.role,
+          score: `${calculatedScore}/${iqQuestionCount} (${percentage}%)`,
           answers: JSON.stringify(answers),
           submittedAt: new Date().toISOString()
         }),
@@ -117,14 +144,14 @@ const IQTestContainer: React.FC = () => {
       if (response.ok) {
         console.log("Results submitted successfully");
         toast({
-          title: "Test submitted",
-          description: "Thank you for completing the test.",
+          title: "Assessment submitted",
+          description: "Thank you for completing the assessment.",
         });
       } else {
         console.error("Failed to submit results");
         toast({
           title: "Submission error",
-          description: "There was an error submitting your test. Please try again.",
+          description: "There was an error submitting your assessment. Please try again.",
           variant: "destructive",
         });
       }
@@ -132,7 +159,7 @@ const IQTestContainer: React.FC = () => {
       console.error("Error submitting results:", error);
       toast({
         title: "Submission error",
-        description: "There was an error submitting your test. Please try again.",
+        description: "There was an error submitting your assessment. Please try again.",
         variant: "destructive",
       });
     }
@@ -144,8 +171,8 @@ const IQTestContainer: React.FC = () => {
   const handleRestart = () => {
     setCurrentStep("start");
     setAnswers({});
-    setCandidate({ name: "", age: 0 });
-    setTimeRemaining(30 * 60);
+    setCandidate({ name: "", age: 0, role: "Executive" });
+    setTimeRemaining(45 * 60);
     setTimerActive(false);
   };
 
@@ -162,9 +189,9 @@ const IQTestContainer: React.FC = () => {
       
       {currentStep === "start" && <StartScreen onStart={handleStartTest} />}
       
-      {currentStep === "test" && (
+      {currentStep === "test" && allQuestions.length > 0 && (
         <TestScreen 
-          questions={questions} 
+          questions={allQuestions} 
           answers={answers}
           onAnswer={handleAnswer}
           onSubmit={handleSubmitTest}

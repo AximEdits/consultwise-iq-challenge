@@ -3,9 +3,10 @@ import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Candidate } from "@/types/iq-test";
+import { Candidate, Role } from "@/types/iq-test";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/components/ui/use-toast";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 interface StartScreenProps {
   onStart: (candidate: Candidate) => void;
@@ -14,6 +15,7 @@ interface StartScreenProps {
 const StartScreen: React.FC<StartScreenProps> = ({ onStart }) => {
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
+  const [role, setRole] = useState<Role | "">("");
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
 
@@ -32,7 +34,12 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart }) => {
       return;
     }
 
-    onStart({ name: name.trim(), age: ageValue });
+    if (!role) {
+      setError("Please select your role");
+      return;
+    }
+
+    onStart({ name: name.trim(), age: ageValue, role: role as Role });
   };
 
   return (
@@ -58,7 +65,7 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart }) => {
       <Card className="w-full max-w-md shadow-lg">
         <CardHeader>
           <CardTitle className="text-2xl text-center font-bold text-consultwise-primary">
-            IQ Test for Job Applicants
+            Comprehensive Assessment for Job Applicants
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -87,6 +94,19 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart }) => {
                   className="border-consultwise-primary/20 focus:border-consultwise-primary"
                 />
               </div>
+              <div className="space-y-2">
+                <Label htmlFor="role">Position Applied For</Label>
+                <Select value={role} onValueChange={setRole as any}>
+                  <SelectTrigger id="role" className="border-consultwise-primary/20 focus:border-consultwise-primary">
+                    <SelectValue placeholder="Select your role" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Executive">Executive</SelectItem>
+                    <SelectItem value="Lead">Lead</SelectItem>
+                    <SelectItem value="Manager">Manager</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
               {error && <p className="text-destructive text-sm">{error}</p>}
             </div>
           </form>
@@ -96,14 +116,14 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart }) => {
             onClick={handleSubmit} 
             className="w-full bg-consultwise-primary hover:bg-consultwise-secondary"
           >
-            Start Test
+            Start Assessment
           </Button>
         </CardFooter>
       </Card>
 
       <div className="mt-6 text-sm text-gray-500 max-w-md text-center">
         <p>
-          This test contains 30 questions to assess your analytical and problem-solving skills. 
+          This assessment contains IQ, EQ, and cultural questions to evaluate your skills and fit for the role.
           Your results will be reviewed as part of your application.
         </p>
       </div>

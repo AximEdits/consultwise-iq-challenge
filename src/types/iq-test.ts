@@ -1,19 +1,25 @@
 
+export type Role = 'Executive' | 'Lead' | 'Manager';
+
 export interface Question {
   id: number;
   text: string;
-  options: string[];
-  correctAnswer: number;
+  questionType: 'iq' | 'eq' | 'cultural';
+  responseType: 'multiple-choice' | 'text';
+  options?: string[];
+  correctAnswer?: number;
+  forRoles?: Role[];
 }
 
 export interface Candidate {
   name: string;
   age: number;
+  role: Role;
 }
 
 export interface TestSubmission {
   candidate: Candidate;
-  answers: Record<number, number>;
+  answers: Record<number, number | string>;
   score: number;
   submittedAt: string;
 }
