@@ -54,7 +54,7 @@ const IQTestContainer: React.FC = () => {
 
     try {
       // Send email with test results
-      const response = await fetch("https://formspree.io/f/nauman@istudywise.com", {
+      const response = await fetch("https://formspree.io/f/mvgknjap", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -121,3 +121,4 @@ const IQTestContainer: React.FC = () => {
 };
 
 export default IQTestContainer;
+
