@@ -7,6 +7,10 @@ import { Candidate } from "@/types/iq-test";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/components/ui/use-toast";
 
+interface StartScreenProps {
+  onStart: (candidate: Candidate) => void;
+}
+
 const StartScreen: React.FC<StartScreenProps> = ({ onStart }) => {
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
