@@ -15,21 +15,23 @@ type FloatingElement = {
 const FloatingElements: React.FC = () => {
   useEffect(() => {
     const elements: FloatingElement[] = [];
-    const colors = ['#D6BCFA', '#9b87f5', '#6E59A5', '#9b87f540', '#D6BCFA30'];
+    // Updated color palette to match #0092a9 and blue hues
+    const colors = ['#0092a980', '#007a9180', '#00a9c980', '#0082a980', '#006a9080']; 
     const container = document.querySelector('.floating-elements') as HTMLDivElement;
     const containerWidth = window.innerWidth;
     const containerHeight = window.innerHeight;
     
-    for (let i = 0; i < 15; i++) {
-      const size = Math.random() * 60 + 20;
+    // Reduce the number of elements for better performance and stability
+    for (let i = 0; i < 12; i++) {
+      const size = Math.random() * 50 + 20; // Slightly smaller elements
       elements.push({
         id: i,
         x: Math.random() * containerWidth,
         y: Math.random() * containerHeight,
         size,
-        speed: Math.random() * 0.7 + 0.2,
+        speed: Math.random() * 0.4 + 0.1, // Slower speed for stability
         color: colors[Math.floor(Math.random() * colors.length)],
-        opacity: Math.random() * 0.5 + 0.1,
+        opacity: Math.random() * 0.4 + 0.1, // Slightly lower opacity
         direction: Math.random() > 0.5 ? 1 : -1,
       });
       
@@ -41,7 +43,8 @@ const FloatingElements: React.FC = () => {
     
     function animate() {
       elements.forEach((el) => {
-        el.y -= el.speed * el.direction;
+        // Slower movement for more stability
+        el.y -= el.speed * el.direction * 0.5;
         
         // Reset position when out of bounds
         if (el.y < -el.size) {
@@ -60,7 +63,10 @@ const FloatingElements: React.FC = () => {
           element.style.height = `${el.size}px`;
           element.style.backgroundColor = el.color;
           element.style.opacity = el.opacity.toString();
-          element.style.borderRadius = Math.random() > 0.5 ? '50%' : '30%';
+          // Use more abstract shapes
+          element.style.borderRadius = Math.random() > 0.3 ? '50%' : '30%';
+          // Add transition for smoother movement
+          element.style.transition = 'top 1s linear, left 1s linear';
         }
       });
       
@@ -115,12 +121,11 @@ const FloatingElements: React.FC = () => {
         /* Floating elements styles */
         .floating-element {
           position: absolute;
-          background-color: #D6BCFA;
           border-radius: 50%;
-          filter: blur(3px);
+          filter: blur(5px);
           pointer-events: none;
           z-index: 0;
-          transition: transform 0.3s ease;
+          transform-origin: center center;
         }
         
         /* Cursor effects */
@@ -128,7 +133,7 @@ const FloatingElements: React.FC = () => {
           position: fixed;
           width: 8px;
           height: 8px;
-          background-color: #6E59A5;
+          background-color: #0092a9;
           border-radius: 50%;
           transform: translate(-50%, -50%);
           pointer-events: none;
@@ -140,7 +145,7 @@ const FloatingElements: React.FC = () => {
           position: fixed;
           width: 40px;
           height: 40px;
-          border: 2px solid #9b87f5;
+          border: 2px solid #0092a9;
           border-radius: 50%;
           transform: translate(-50%, -50%);
           pointer-events: none;

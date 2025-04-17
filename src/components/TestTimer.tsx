@@ -25,8 +25,8 @@ const TestTimer: React.FC<TestTimerProps> = ({ timeRemaining, isActive }) => {
   
   // Determine the color of the progress bar based on time remaining
   const progressColor = useMemo(() => {
-    if (percentageRemaining > 50) return "bg-green-500";
-    if (percentageRemaining > 25) return "bg-yellow-500";
+    if (percentageRemaining > 50) return "bg-[#0092a9]";
+    if (percentageRemaining > 25) return "bg-[#00a9c9]";
     return "bg-red-500";
   }, [percentageRemaining]);
 
@@ -36,9 +36,9 @@ const TestTimer: React.FC<TestTimerProps> = ({ timeRemaining, isActive }) => {
   }, [timeRemaining]);
 
   return (
-    <Card className="p-3 shadow-lg bg-white bg-opacity-95 backdrop-blur-sm border-consultwise-primary/30 transition-all duration-300 hover:shadow-consultwise-accent/30 hover:border-consultwise-primary/60">
+    <Card className="p-3 shadow-lg bg-white bg-opacity-95 backdrop-blur-sm border-[#0092a9]/30 transition-all duration-300 hover:shadow-[#00a9c9]/30 hover:border-[#0092a9]/60">
       <div className="flex items-center gap-2 mb-2">
-        <Clock className={`w-5 h-5 ${timeRemaining <= 300 ? 'text-red-500' : 'text-consultwise-primary'}`} />
+        <Clock className={`w-5 h-5 ${timeRemaining <= 300 ? 'text-red-500' : 'text-[#0092a9]'}`} />
         <div className={`font-bold ${pulseClass}`}>
           {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
         </div>

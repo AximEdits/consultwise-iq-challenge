@@ -9,9 +9,9 @@ const ThankYouScreen: React.FC = () => {
       <Card className="w-full max-w-md shadow-lg text-center">
         <CardHeader>
           <div className="flex justify-center mb-4">
-            <CheckCircle className="h-16 w-16 text-green-500" />
+            <CheckCircle className="h-16 w-16 text-[#0092a9]" />
           </div>
-          <CardTitle className="text-2xl font-bold text-consultwise-primary">
+          <CardTitle className="text-2xl font-bold text-[#0092a9]">
             Thank You for Completing the Test
           </CardTitle>
         </CardHeader>
