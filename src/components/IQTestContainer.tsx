@@ -8,7 +8,6 @@ import { questions } from "@/data/questions";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "./ui/button";
-import FloatingElements from "./FloatingElements";
 import TestTimer from "./TestTimer";
 
 const IQTestContainer: React.FC = () => {
@@ -152,8 +151,6 @@ const IQTestContainer: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-consultwise-light relative overflow-hidden">
-      <FloatingElements />
-      
       {currentStep === "test" && (
         <div className="fixed top-4 right-4 z-50">
           <TestTimer 
