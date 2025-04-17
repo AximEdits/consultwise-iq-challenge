@@ -3,6 +3,7 @@ import React, { useMemo } from 'react';
 import { Card } from './ui/card';
 import { Progress } from './ui/progress';
 import { Clock } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface TestTimerProps {
   timeRemaining: number;
@@ -44,8 +45,7 @@ const TestTimer: React.FC<TestTimerProps> = ({ timeRemaining, isActive }) => {
       </div>
       <Progress 
         value={percentageRemaining} 
-        className={`h-1.5 w-full ${timeRemaining <= 300 ? 'animate-pulse' : ''}`} 
-        indicatorClassName={progressColor}
+        className={cn(`h-1.5 w-full ${timeRemaining <= 300 ? 'animate-pulse' : ''}`, progressColor)}
       />
     </Card>
   );

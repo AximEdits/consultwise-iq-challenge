@@ -110,7 +110,8 @@ const FloatingElements: React.FC = () => {
   return (
     <>
       <div className="floating-elements fixed inset-0 pointer-events-none z-0"></div>
-      <style jsx global>{`
+      <style>
+        {`
         /* Floating elements styles */
         .floating-element {
           position: absolute;
@@ -165,7 +166,8 @@ const FloatingElements: React.FC = () => {
             display: none;
           }
         }
-      `}</style>
+        `}
+      </style>
     </>
   );
 };
