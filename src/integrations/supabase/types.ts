@@ -9,7 +9,36 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      [_ in never]: never
+      iq_test_submissions: {
+        Row: {
+          answers: Json
+          candidate_age: number
+          candidate_name: string
+          id: string
+          score: number
+          submitted_at: string
+          total_questions: number
+        }
+        Insert: {
+          answers: Json
+          candidate_age: number
+          candidate_name: string
+          id?: string
+          score: number
+          submitted_at?: string
+          total_questions: number
+        }
+        Update: {
+          answers?: Json
+          candidate_age?: number
+          candidate_name?: string
+          id?: string
+          score?: number
+          submitted_at?: string
+          total_questions?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

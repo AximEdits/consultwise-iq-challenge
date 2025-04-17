@@ -53,6 +53,28 @@ const IQTestContainer: React.FC = () => {
     console.log("Submission data:", submission);
 
     try {
+      // Save to Supabase
+      const { error: supabaseError } = await supabase
+        .from('iq_test_submissions')
+        .insert({
+          candidate_name: candidate.name,
+          candidate_age: candidate.age,
+          answers: answers,
+          score: calculatedScore,
+          total_questions: questions.length,
+        });
+
+      if (supabaseError) {
+        console.error("Supabase insert error:", supabaseError);
+        toast({
+          title: "Database error",
+          description: "Could not save your test results to the database.",
+          variant: "destructive",
+        });
+      } else {
+        console.log("Test results saved to database successfully");
+      }
+
       // Send email with test results
       const response = await fetch("https://formspree.io/f/mvgknjap", {
         method: "POST",
@@ -121,4 +143,3 @@ const IQTestContainer: React.FC = () => {
 };
 
 export default IQTestContainer;
-
