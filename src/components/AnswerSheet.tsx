@@ -2,50 +2,57 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { questions } from "@/data/questions";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/use-toast";
 
 const AnswerSheet: React.FC = () => {
+  const { toast } = useToast();
+
+  const copyAnswersToClipboard = () => {
+    const answersText = questions.map(q => {
+      const correctOptionLetter = String.fromCharCode(65 + q.correctAnswer); // Convert index to A, B, C, D
+      return `${q.id}. ${q.text} - Answer: ${correctOptionLetter}) ${q.options[q.correctAnswer]}`;
+    }).join('\n\n');
+    
+    navigator.clipboard.writeText(answersText)
+      .then(() => {
+        toast({
+          title: "Copied to clipboard",
+          description: "All answers have been copied to your clipboard.",
+        });
+      })
+      .catch(err => {
+        toast({
+          title: "Copy failed",
+          description: "Could not copy text to clipboard. Try selecting and copying manually.",
+          variant: "destructive",
+        });
+        console.error('Failed to copy: ', err);
+      });
+  };
+
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold text-center mb-6">IQ Test Answer Sheet</h1>
-      
-      <div className="grid gap-4 md:grid-cols-2">
-        {questions.map((question) => (
-          <Card key={question.id} className="shadow-md">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-md font-medium">
-                {question.id}. {question.text}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 gap-2">
-                {question.options.map((option, index) => (
-                  <div 
-                    key={index} 
-                    className={`p-3 rounded-md ${
-                      index === question.correctAnswer 
-                        ? "bg-green-100 border border-green-300" 
-                        : "bg-gray-50 border border-gray-200"
-                    }`}
-                  >
-                    <div className="flex items-center">
-                      <div className={`w-5 h-5 rounded-full flex items-center justify-center mr-2 ${
-                        index === question.correctAnswer 
-                          ? "bg-green-500 text-white" 
-                          : "bg-gray-200"
-                      }`}>
-                        {index === question.correctAnswer && "✓"}
-                      </div>
-                      <span className={index === question.correctAnswer ? "font-medium" : ""}>
-                        {option}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-2xl font-bold">IQ Test Answer Sheet</h1>
+        <Button onClick={copyAnswersToClipboard}>Copy All Answers</Button>
       </div>
+      
+      <Card className="mb-6 p-4">
+        <CardContent>
+          <div className="whitespace-pre-line font-mono text-sm">
+            {questions.map(question => {
+              const correctOptionLetter = String.fromCharCode(65 + question.correctAnswer); // Convert index to A, B, C, D
+              return (
+                <div key={question.id} className="mb-4 pb-2 border-b border-gray-200">
+                  <p><strong>{question.id}. {question.text}</strong></p>
+                  <p className="mt-1 text-green-600 font-medium">Answer: {correctOptionLetter}) {question.options[question.correctAnswer]}</p>
+                </div>
+              );
+            })}
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 };
