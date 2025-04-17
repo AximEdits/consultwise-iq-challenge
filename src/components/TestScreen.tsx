@@ -71,7 +71,7 @@ const TestScreen: React.FC<TestScreenProps> = ({
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 flex flex-col items-center justify-center min-h-screen">
+    <div className="container mx-auto px-4 py-8 flex flex-col items-center justify-center min-h-screen z-10 relative">
       <div className="w-full max-w-2xl mb-4">
         <div className="flex justify-between items-center text-sm text-consultwise-primary mb-2">
           <span>Question {currentQuestionIndex + 1}/{questions.length}</span>
@@ -80,7 +80,7 @@ const TestScreen: React.FC<TestScreenProps> = ({
         <Progress value={progress} className="h-2 bg-gray-200" />
       </div>
 
-      <Card className={`w-full max-w-2xl shadow-lg ${isTransitioning ? 'opacity-0' : 'opacity-100 animate-fade-in'}`}>
+      <Card className={`w-full max-w-2xl shadow-lg backdrop-blur-sm bg-white bg-opacity-95 border-consultwise-primary/20 ${isTransitioning ? 'opacity-0' : 'opacity-100 animate-fade-in'} hover:shadow-consultwise-accent/30 transition-all duration-300`}>
         <CardHeader>
           <CardTitle className="text-xl font-medium text-consultwise-dark">
             {currentQuestion.text}
@@ -91,23 +91,23 @@ const TestScreen: React.FC<TestScreenProps> = ({
             {currentQuestion.options.map((option, index) => (
               <div
                 key={index}
-                className={`p-4 rounded-md cursor-pointer border transition-all ${
+                className={`p-4 rounded-md cursor-pointer border transition-all transform hover:scale-[1.01] ${
                   selectedOption === index
-                    ? "border-consultwise-primary bg-consultwise-accent/30"
+                    ? "border-consultwise-primary bg-consultwise-accent/30 shadow-md"
                     : "border-gray-200 hover:border-consultwise-primary/50 hover:bg-consultwise-accent/10"
                 }`}
                 onClick={() => handleSelectOption(index)}
               >
                 <div className="flex items-center">
                   <div
-                    className={`w-6 h-6 rounded-full border flex items-center justify-center mr-3 ${
+                    className={`w-6 h-6 rounded-full border flex items-center justify-center mr-3 transition-all ${
                       selectedOption === index
-                        ? "bg-consultwise-primary border-consultwise-primary"
+                        ? "bg-consultwise-primary border-consultwise-primary scale-110"
                         : "border-gray-400"
                     }`}
                   >
                     {selectedOption === index && (
-                      <div className="w-3 h-3 rounded-full bg-white" />
+                      <div className="w-3 h-3 rounded-full bg-white animate-scale-in" />
                     )}
                   </div>
                   <span>{option}</span>
@@ -119,7 +119,7 @@ const TestScreen: React.FC<TestScreenProps> = ({
         <CardFooter>
           <Button
             onClick={handleNext}
-            className="ml-auto bg-consultwise-primary hover:bg-consultwise-secondary"
+            className="ml-auto bg-consultwise-primary hover:bg-consultwise-secondary transition-all duration-300 transform hover:scale-105 active:scale-95"
           >
             {currentQuestionIndex < questions.length - 1 ? (
               <>

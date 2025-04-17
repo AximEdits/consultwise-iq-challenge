@@ -1,3 +1,4 @@
+
 #root {
   max-width: 1280px;
   margin: 0 auto;
@@ -39,4 +40,39 @@
 
 .read-the-docs {
   color: #888;
+}
+
+/* Global cursor styles */
+html {
+  cursor: none;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Hide default cursor on interactive elements */
+button, 
+a,
+input,
+select,
+textarea,
+label {
+  cursor: none;
+}
+
+/* Hide cursor effects on mobile/touch devices */
+@media (max-width: 768px) {
+  html {
+    cursor: auto;
+  }
+  
+  button, 
+  a,
+  input,
+  select,
+  textarea,
+  label {
+    cursor: auto;
+  }
 }

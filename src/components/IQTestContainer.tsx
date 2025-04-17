@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+
+import React, { useState, useEffect } from "react";
 import StartScreen from "./StartScreen";
 import TestScreen from "./TestScreen";
 import ThankYouScreen from "./ThankYouScreen";
@@ -7,16 +8,38 @@ import { questions } from "@/data/questions";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "./ui/button";
+import FloatingElements from "./FloatingElements";
+import TestTimer from "./TestTimer";
 
 const IQTestContainer: React.FC = () => {
   const [currentStep, setCurrentStep] = useState<"start" | "test" | "thankyou">("start");
   const [candidate, setCandidate] = useState<Candidate>({ name: "", age: 0 });
   const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [timeRemaining, setTimeRemaining] = useState<number>(30 * 60); // 30 minutes in seconds
+  const [timerActive, setTimerActive] = useState<boolean>(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (!timerActive) return;
+
+    const timer = setInterval(() => {
+      setTimeRemaining((prev) => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          handleSubmitTest();
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [timerActive]);
 
   const handleStartTest = (candidateData: Candidate) => {
     setCandidate(candidateData);
     setCurrentStep("test");
+    setTimerActive(true);
   };
 
   const handleAnswer = (questionId: number, answerIndex: number) => {
@@ -40,6 +63,7 @@ const IQTestContainer: React.FC = () => {
   };
 
   const handleSubmitTest = async () => {
+    setTimerActive(false);
     const calculatedScore = calculateScore();
     const percentage = Math.round((calculatedScore / questions.length) * 100);
     
@@ -122,10 +146,23 @@ const IQTestContainer: React.FC = () => {
     setCurrentStep("start");
     setAnswers({});
     setCandidate({ name: "", age: 0 });
+    setTimeRemaining(30 * 60);
+    setTimerActive(false);
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-consultwise-light">
+    <div className="min-h-screen flex flex-col bg-consultwise-light relative overflow-hidden">
+      <FloatingElements />
+      
+      {currentStep === "test" && (
+        <div className="fixed top-4 right-4 z-50">
+          <TestTimer 
+            timeRemaining={timeRemaining} 
+            isActive={timerActive}
+          />
+        </div>
+      )}
+      
       {currentStep === "start" && <StartScreen onStart={handleStartTest} />}
       
       {currentStep === "test" && (
