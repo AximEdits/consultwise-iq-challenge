@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -5,10 +6,6 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Candidate } from "@/types/iq-test";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/components/ui/use-toast";
-
-interface StartScreenProps {
-  onStart: (candidate: Candidate) => void;
-}
 
 const StartScreen: React.FC<StartScreenProps> = ({ onStart }) => {
   const [name, setName] = useState("");
@@ -41,11 +38,21 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart }) => {
           src="/logos/the-migration.png" 
           alt="The Migration Logo" 
           className="w-32 h-16 object-contain hover:scale-105 transition-transform"
+          onError={(e) => {
+            const imgElement = e.target as HTMLImageElement;
+            imgElement.onerror = null; // Prevent infinite error loop
+            imgElement.src = 'https://placehold.co/200x100?text=The+Migration';
+          }}
         />
         <img 
           src="/logos/studywise.png" 
           alt="Studywise Logo" 
           className="w-32 h-16 object-contain hover:scale-105 transition-transform"
+          onError={(e) => {
+            const imgElement = e.target as HTMLImageElement;
+            imgElement.onerror = null; // Prevent infinite error loop
+            imgElement.src = 'https://placehold.co/200x100?text=Studywise';
+          }}
         />
       </div>
 

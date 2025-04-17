@@ -26,11 +26,21 @@ const ThankYouScreen: React.FC = () => {
               src="/logos/the-migration.png" 
               alt="The Migration Logo" 
               className="w-24 h-12 object-contain hover:scale-105 transition-transform"
+              onError={(e) => {
+                const imgElement = e.target as HTMLImageElement;
+                imgElement.onerror = null; // Prevent infinite error loop
+                imgElement.src = 'https://placehold.co/200x100?text=The+Migration';
+              }}
             />
             <img 
               src="/logos/studywise.png" 
               alt="Studywise Logo" 
               className="w-24 h-12 object-contain hover:scale-105 transition-transform"
+              onError={(e) => {
+                const imgElement = e.target as HTMLImageElement;
+                imgElement.onerror = null; // Prevent infinite error loop
+                imgElement.src = 'https://placehold.co/200x100?text=Studywise';
+              }}
             />
           </div>
         </CardContent>
