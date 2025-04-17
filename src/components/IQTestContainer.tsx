@@ -2,17 +2,16 @@
 import React, { useState } from "react";
 import StartScreen from "./StartScreen";
 import TestScreen from "./TestScreen";
-import ResultsScreen from "./ResultsScreen";
 import ThankYouScreen from "./ThankYouScreen";
 import { Candidate, TestSubmission } from "@/types/iq-test";
 import { questions } from "@/data/questions";
 import { useToast } from "@/components/ui/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 const IQTestContainer: React.FC = () => {
-  const [currentStep, setCurrentStep] = useState<"start" | "test" | "results" | "thankyou">("start");
+  const [currentStep, setCurrentStep] = useState<"start" | "test" | "thankyou">("start");
   const [candidate, setCandidate] = useState<Candidate>({ name: "", age: 0 });
   const [answers, setAnswers] = useState<Record<number, number>>({});
-  const [score, setScore] = useState<number>(0);
   const { toast } = useToast();
 
   const handleStartTest = (candidateData: Candidate) => {
@@ -40,9 +39,9 @@ const IQTestContainer: React.FC = () => {
     return calculatedScore;
   };
 
-  const handleSubmitTest = () => {
+  const handleSubmitTest = async () => {
     const calculatedScore = calculateScore();
-    setScore(calculatedScore);
+    const percentage = Math.round((calculatedScore / questions.length) * 100);
     
     const submission: TestSubmission = {
       candidate,
@@ -53,16 +52,47 @@ const IQTestContainer: React.FC = () => {
 
     console.log("Submission data:", submission);
 
-    // This is where we would store data in Supabase
-    toast({
-      title: "Test submitted",
-      description: "Thank you for completing the test.",
-    });
-
-    setCurrentStep("results");
-  };
-
-  const handleFinishReview = () => {
+    try {
+      // Send email with test results
+      const response = await fetch("https://formspree.io/f/nauman@istudywise.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          subject: `IQ Test Results for ${candidate.name}`,
+          name: candidate.name,
+          age: candidate.age,
+          score: `${calculatedScore}/${questions.length} (${percentage}%)`,
+          answers: JSON.stringify(answers),
+          submittedAt: new Date().toISOString()
+        }),
+      });
+      
+      if (response.ok) {
+        console.log("Results submitted successfully");
+        toast({
+          title: "Test submitted",
+          description: "Thank you for completing the test.",
+        });
+      } else {
+        console.error("Failed to submit results");
+        toast({
+          title: "Submission error",
+          description: "There was an error submitting your test. Please try again.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error("Error submitting results:", error);
+      toast({
+        title: "Submission error",
+        description: "There was an error submitting your test. Please try again.",
+        variant: "destructive",
+      });
+    }
+    
+    // Skip results screen and go directly to thank you
     setCurrentStep("thankyou");
   };
 
@@ -70,7 +100,6 @@ const IQTestContainer: React.FC = () => {
     setCurrentStep("start");
     setAnswers({});
     setCandidate({ name: "", age: 0 });
-    setScore(0);
   };
 
   return (
@@ -83,15 +112,6 @@ const IQTestContainer: React.FC = () => {
           answers={answers}
           onAnswer={handleAnswer}
           onSubmit={handleSubmitTest}
-        />
-      )}
-      
-      {currentStep === "results" && (
-        <ResultsScreen
-          score={score}
-          totalQuestions={questions.length}
-          candidate={candidate}
-          onRestart={handleFinishReview}
         />
       )}
       
