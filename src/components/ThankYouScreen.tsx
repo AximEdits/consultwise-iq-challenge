@@ -23,7 +23,7 @@ const ThankYouScreen: React.FC = () => {
           
           <div className="flex justify-center space-x-6 mt-8">
             <img 
-              src="/logos/the-migration.png" 
+              src="/logos/the-migration.webp" 
               alt="The Migration Logo" 
               className="w-24 h-12 object-contain hover:scale-105 transition-transform"
               onError={(e) => {
@@ -33,7 +33,7 @@ const ThankYouScreen: React.FC = () => {
               }}
             />
             <img 
-              src="/logos/studywise.png" 
+              src="/logos/studywise.webp" 
               alt="Studywise Logo" 
               className="w-24 h-12 object-contain hover:scale-105 transition-transform"
               onError={(e) => {

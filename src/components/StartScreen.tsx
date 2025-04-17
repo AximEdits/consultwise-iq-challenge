@@ -39,7 +39,7 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart }) => {
     <div className="container mx-auto px-4 py-8 flex flex-col items-center justify-center min-h-screen animate-fade-in">
       <div className="flex justify-center space-x-6 mb-8">
         <img 
-          src="/logos/the-migration.png" 
+          src="/logos/the-migration.webp" 
           alt="The Migration Logo" 
           className="w-32 h-16 object-contain hover:scale-105 transition-transform"
           onError={(e) => {
@@ -49,7 +49,7 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart }) => {
           }}
         />
         <img 
-          src="/logos/studywise.png" 
+          src="/logos/studywise.webp" 
           alt="Studywise Logo" 
           className="w-32 h-16 object-contain hover:scale-105 transition-transform"
           onError={(e) => {
