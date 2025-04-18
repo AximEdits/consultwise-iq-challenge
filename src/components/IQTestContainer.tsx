@@ -5,7 +5,6 @@ import TestScreen from "./TestScreen";
 import ThankYouScreen from "./ThankYouScreen";
 import ResultsScreen from "./ResultsScreen";
 import TestTimer from "./TestTimer";
-import EmailSettings from "./EmailSettings";
 import { useTestState } from "@/hooks/useTestState";
 import { iqQuestions } from "@/data/iq-questions";
 import { eqQuestions } from "@/data/eq-questions";
@@ -112,20 +111,12 @@ const IQTestContainer: React.FC = () => {
       {currentStep === "start" && <StartScreen onStart={handleStartTest} />}
       
       {currentStep === "test" && allQuestions.length > 0 && (
-        <>
-          <div className="container mx-auto px-4 py-8 mb-4">
-            <EmailSettings 
-              sendFullAnswers={sendFullAnswers}
-              onChange={handleSendFullAnswersChange}
-            />
-          </div>
-          <TestScreen 
-            questions={allQuestions} 
-            answers={answers}
-            onAnswer={handleAnswer}
-            onSubmit={handleSubmitTest}
-          />
-        </>
+        <TestScreen 
+          questions={allQuestions} 
+          answers={answers}
+          onAnswer={handleAnswer}
+          onSubmit={handleSubmitTest}
+        />
       )}
       
       {currentStep === "thankyou" && !showResults && (
