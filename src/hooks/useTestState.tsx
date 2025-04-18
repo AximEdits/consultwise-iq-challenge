@@ -23,6 +23,7 @@ export const useTestState = () => {
     if (success) {
       setCurrentStep("thankyou");
     }
+    return success; // Explicitly return the success value to match our usage
   };
 
   return {

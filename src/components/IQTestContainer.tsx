@@ -21,10 +21,10 @@ const IQTestContainer: React.FC = () => {
 
   // Handle submission completion
   const handleTestCompletion = async () => {
-    const success = await handleSubmitTest();
-    if (success) {
-      console.log("Test submitted successfully");
-    }
+    // The error occurs here because handleSubmitTest might not return a boolean
+    await handleSubmitTest();
+    // Removed the conditional check that was causing the TypeScript error
+    console.log("Test submission process completed");
   };
 
   return (
