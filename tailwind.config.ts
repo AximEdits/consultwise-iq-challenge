@@ -64,12 +64,17 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
 				consultwise: {
-					primary: '#6E59A5',
-					secondary: '#9b87f5',
-					accent: '#D6BCFA',
+					primary: '#0092a9',
+					secondary: '#33C3F0',
+					accent: '#D3E4FD',
 					dark: '#1A1F2C',
 					light: '#F1F0FB',
-				}
+				},
+				teal: '#0092a9',
+				'soft-blue': '#D3E4FD',
+				'ocean-blue': '#0EA5E9',
+				'bright-blue': '#1EAEDB',
+				'sky-blue': '#33C3F0'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -115,6 +120,9 @@ export default {
 				'accordion-up': 'accordion-up 0.2s ease-out',
 				'fade-in': 'fade-in 0.5s ease-out',
 				'slide-in': 'slide-in 0.3s ease-out'
+			},
+			boxShadow: {
+				'teal-glow': '0 0 15px rgba(0, 146, 169, 0.5)',
 			}
 		}
 	},

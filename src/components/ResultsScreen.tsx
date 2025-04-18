@@ -51,9 +51,9 @@ const ResultsScreen: React.FC<ResultsScreenProps> = ({
   ];
 
   const barData = [
-    { name: "IQ", score: iqPercentage, fill: "#3b82f6" },
-    { name: "EQ", score: eqPercentage, fill: "#8b5cf6" },
-    { name: "Cultural", score: culturalPercentage, fill: "#f59e0b" },
+    { name: "IQ", score: iqPercentage, fill: "#0092a9" },
+    { name: "EQ", score: eqPercentage, fill: "#33C3F0" },
+    { name: "Cultural", score: culturalPercentage, fill: "#0EA5E9" },
   ];
 
   const getResultMessage = () => {
@@ -85,9 +85,9 @@ const ResultsScreen: React.FC<ResultsScreenProps> = ({
   
   return (
     <div className="container mx-auto px-4 py-8 flex flex-col items-center justify-center min-h-screen animate-fade-in">
-      <Card className="w-full max-w-2xl shadow-lg">
+      <Card className="w-full max-w-2xl shadow-lg bg-white">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold text-consultwise-primary">
+          <CardTitle className="text-2xl font-bold text-[#0092a9]">
             Test Results for {candidate.name}
           </CardTitle>
         </CardHeader>
@@ -95,7 +95,7 @@ const ResultsScreen: React.FC<ResultsScreenProps> = ({
           <div className="mb-8">
             <div className="text-center mb-4">
               <h3 className="text-3xl font-bold mb-2">
-                <span className="text-consultwise-primary">{score}</span>
+                <span className="text-[#0092a9]">{score}</span>
                 <span className="text-gray-500">/{totalQuestions}</span>
               </h3>
               <p className="text-xl text-gray-700">
@@ -170,18 +170,18 @@ const ResultsScreen: React.FC<ResultsScreenProps> = ({
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              <div className="bg-blue-100 rounded-lg p-4 text-center">
-                <h5 className="font-semibold text-blue-700">IQ Assessment</h5>
+              <div className="bg-[#D3E4FD] rounded-lg p-4 text-center shadow-sm transition-transform hover:scale-[1.02] duration-300">
+                <h5 className="font-semibold text-[#0092a9]">IQ Assessment</h5>
                 <p className="text-2xl font-bold">{iqScore}/{iqTotal}</p>
                 <p className="text-sm">{iqPercentage}%</p>
               </div>
-              <div className="bg-purple-100 rounded-lg p-4 text-center">
-                <h5 className="font-semibold text-purple-700">EQ Assessment</h5>
+              <div className="bg-[#E1F5FE] rounded-lg p-4 text-center shadow-sm transition-transform hover:scale-[1.02] duration-300">
+                <h5 className="font-semibold text-[#33C3F0]">EQ Assessment</h5>
                 <p className="text-2xl font-bold">{eqScore}/{eqTotal}</p>
                 <p className="text-sm">{eqPercentage}%</p>
               </div>
-              <div className="bg-amber-100 rounded-lg p-4 text-center">
-                <h5 className="font-semibold text-amber-700">Cultural Assessment</h5>
+              <div className="bg-[#E0F7FA] rounded-lg p-4 text-center shadow-sm transition-transform hover:scale-[1.02] duration-300">
+                <h5 className="font-semibold text-[#0EA5E9]">Cultural Assessment</h5>
                 <p className="text-2xl font-bold">{culturalScore}/{culturalTotal}</p>
                 <p className="text-sm">{culturalPercentage}%</p>
               </div>
@@ -195,7 +195,7 @@ const ResultsScreen: React.FC<ResultsScreenProps> = ({
           <div className="flex flex-col sm:flex-row justify-center gap-3 mt-8">
             <Button 
               variant="outline" 
-              className="flex items-center" 
+              className="flex items-center border-[#0092a9]/30 hover:bg-[#D3E4FD]/30 hover:text-[#0092a9]" 
               onClick={onRestart}
             >
               <Home className="mr-2 h-4 w-4" />
@@ -203,14 +203,14 @@ const ResultsScreen: React.FC<ResultsScreenProps> = ({
             </Button>
             <Button 
               variant="outline" 
-              className="flex items-center" 
+              className="flex items-center border-[#0092a9]/30 hover:bg-[#D3E4FD]/30 hover:text-[#0092a9]" 
               onClick={() => window.location.reload()}
             >
               <RefreshCcw className="mr-2 h-4 w-4" />
               Take Test Again
             </Button>
             <Button 
-              className="flex items-center bg-consultwise-primary hover:bg-consultwise-secondary" 
+              className="flex items-center bg-[#0092a9] hover:bg-[#0092a9]/80 shadow-md hover:shadow-lg transition-all" 
               onClick={handleShare}
             >
               <Share2 className="mr-2 h-4 w-4" />

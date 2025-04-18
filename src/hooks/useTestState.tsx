@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { Candidate, TestSubmission, Question } from "@/types/iq-test";
 import { iqQuestions } from "@/data/iq-questions";
@@ -11,21 +12,29 @@ export const useTestState = () => {
   const [currentStep, setCurrentStep] = useState<"start" | "test" | "thankyou">("start");
   const [candidate, setCandidate] = useState<Candidate>({ name: "", age: 0, role: "Executive" });
   const [answers, setAnswers] = useState<Record<number, number | string>>({});
-  const [timeRemaining, setTimeRemaining] = useState<number>(30 * 60); // Changed to 30 minutes
+  const [timeRemaining, setTimeRemaining] = useState<number>(30 * 60);
   const [timerActive, setTimerActive] = useState<boolean>(false);
   const [allQuestions, setAllQuestions] = useState<Question[]>([]);
-  const [sendFullAnswers, setSendFullAnswers] = useState<boolean>(true);
+  const [sendFullAnswers, setSendFullAnswers] = useState<boolean>(true); // Default to true
   const { toast } = useToast();
 
   useEffect(() => {
     if (candidate.role) {
+      // Get all 15 IQ questions
+      const iqQuestionsToInclude = iqQuestions.slice(0, 15);
+      
+      // Get all 3 EQ questions
+      const eqQuestionsToInclude = eqQuestions;
+      
+      // Get 12 role-specific cultural questions
       const roleSpecificCulturalQuestions = culturalQuestions.filter(
         q => q.forRoles?.includes(candidate.role)
-      );
+      ).slice(0, 12);
       
+      // Combine for a total of 30 questions
       const combined = [
-        ...iqQuestions,
-        ...eqQuestions,
+        ...iqQuestionsToInclude,
+        ...eqQuestionsToInclude,
         ...roleSpecificCulturalQuestions
       ];
       
@@ -159,7 +168,7 @@ export const useTestState = () => {
         console.log("Test results saved to database successfully");
       }
 
-      const response = await sendTestResultsEmail(submission, sendFullAnswers);
+      const response = await sendTestResultsEmail(submission, true); // Always send full answers
       
       if (response.ok) {
         console.log("Results submitted successfully");
@@ -191,7 +200,7 @@ export const useTestState = () => {
     setCurrentStep("start");
     setAnswers({});
     setCandidate({ name: "", age: 0, role: "Executive" });
-    setTimeRemaining(30 * 60); // Reset to 30 minutes
+    setTimeRemaining(30 * 60);
     setTimerActive(false);
   };
 

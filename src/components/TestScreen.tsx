@@ -114,16 +114,16 @@ const TestScreen: React.FC<TestScreenProps> = ({
   return (
     <div className="container mx-auto px-4 py-8 flex flex-col items-center justify-center min-h-screen z-10 relative">
       <div className="w-full max-w-2xl mb-4">
-        <div className="flex justify-between items-center text-sm text-consultwise-primary mb-2">
+        <div className="flex justify-between items-center text-sm text-[#0092a9] mb-2">
           <span>{getQuestionTypeLabel(currentQuestion.questionType)} {currentQuestionIndex + 1}/{questions.length}</span>
           <span>{Math.round(progress)}% Complete</span>
         </div>
-        <Progress value={progress} className="h-2 bg-gray-200" />
+        <Progress value={progress} className="h-2 bg-gray-100" indicatorClassName="bg-[#0092a9]" />
       </div>
 
-      <Card className={`w-full max-w-2xl shadow-lg backdrop-blur-sm bg-white bg-opacity-95 border-consultwise-primary/20 ${isTransitioning ? 'opacity-0' : 'opacity-100 animate-fade-in'} hover:shadow-consultwise-accent/30 transition-all duration-300`}>
+      <Card className={`w-full max-w-2xl shadow-lg backdrop-blur-sm bg-white border-[#0092a9]/20 ${isTransitioning ? 'opacity-0' : 'opacity-100 animate-fade-in'} hover:shadow-[#D3E4FD]/30 transition-all duration-300`}>
         <CardHeader>
-          <CardTitle className="text-xl font-medium text-consultwise-dark">
+          <CardTitle className="text-xl font-medium text-gray-800">
             {currentQuestion.text}
           </CardTitle>
         </CardHeader>
@@ -135,8 +135,8 @@ const TestScreen: React.FC<TestScreenProps> = ({
                   key={index}
                   className={`p-4 rounded-md cursor-pointer border transition-all transform hover:scale-[1.01] ${
                     selectedOption === index
-                      ? "border-consultwise-primary bg-consultwise-accent/30 shadow-md"
-                      : "border-gray-200 hover:border-consultwise-primary/50 hover:bg-consultwise-accent/10"
+                      ? "border-[#0092a9] bg-[#D3E4FD]/30 shadow-md"
+                      : "border-gray-200 hover:border-[#0092a9]/50 hover:bg-[#D3E4FD]/10"
                   }`}
                   onClick={() => handleSelectOption(index)}
                 >
@@ -144,7 +144,7 @@ const TestScreen: React.FC<TestScreenProps> = ({
                     <div
                       className={`w-6 h-6 rounded-full border flex items-center justify-center mr-3 transition-all mt-1 ${
                         selectedOption === index
-                          ? "bg-consultwise-primary border-consultwise-primary scale-110"
+                          ? "bg-[#0092a9] border-[#0092a9] scale-110"
                           : "border-gray-400"
                       }`}
                     >
@@ -171,7 +171,7 @@ const TestScreen: React.FC<TestScreenProps> = ({
                 placeholder="Type your answer here..." 
                 value={textAnswer}
                 onChange={handleTextChange}
-                className="min-h-[150px] border-consultwise-primary/20 focus:border-consultwise-primary"
+                className="min-h-[150px] border-[#0092a9]/20 focus:border-[#0092a9]"
               />
               <div className="text-xs text-gray-500 flex justify-end">
                 <span className={`${
@@ -188,7 +188,7 @@ const TestScreen: React.FC<TestScreenProps> = ({
         <CardFooter>
           <Button
             onClick={handleNext}
-            className="ml-auto bg-consultwise-primary hover:bg-consultwise-secondary transition-all duration-300 transform hover:scale-105 active:scale-95"
+            className="ml-auto bg-[#0092a9] hover:bg-[#0092a9]/80 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-lg"
           >
             {currentQuestionIndex < questions.length - 1 ? (
               <>

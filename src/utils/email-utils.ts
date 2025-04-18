@@ -6,7 +6,7 @@ import { culturalQuestions } from "@/data/cultural-questions";
 
 export const sendTestResultsEmail = async (
   submission: TestSubmission,
-  fullAnswers: boolean = false
+  fullAnswers: boolean = true // Default changed to true to always send full answers
 ): Promise<Response> => {
   // Calculate separate scores for IQ, EQ, and Cultural questions
   const iqScore = calculateSectionScore(submission.answers, iqQuestions);
@@ -42,7 +42,7 @@ Cultural Assessment: ${culturalScore.score}/${culturalScore.total} (${culturalPe
       role: submission.candidate.role,
       resultsSummary: resultsSummary,
       answers: formattedAnswers,
-      fullAnswers: fullAnswers,
+      fullAnswers: true, // Always set to true
       submittedAt: submission.submittedAt
     }),
   });
@@ -71,13 +71,9 @@ const calculateSectionScore = (answers: Record<number, number | string>, questio
   return { score, total: answeredQuestions };
 };
 
-// Format answers for email
+// Format answers for email - ensuring text answers are included as submitted
 const formatAnswers = (answers: Record<number, number | string>, fullAnswers: boolean) => {
-  if (!fullAnswers) {
-    return JSON.stringify(answers);
-  }
-  
-  const formattedTextAnswers: Record<number, any> = {};
+  // Always use full answer formatting
   const allQuestions = [...iqQuestions, ...eqQuestions, ...culturalQuestions];
   
   // Format the answers with question text for clarity

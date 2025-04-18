@@ -1,3 +1,4 @@
+
 #root {
   max-width: 1280px;
   margin: 0 auto;
@@ -41,16 +42,14 @@
   color: #888;
 }
 
-/* Removed all custom cursor related CSS */
-
 body {
   overflow-x: hidden;
-  background-color: #f5f9fa;
-  background-image: linear-gradient(135deg, #f5f9fa 0%, #d9f0f5 100%);
-  cursor: default; /* Restored default cursor */
+  background-color: #ffffff;
+  background-image: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+  cursor: default;
 }
 
-/* Existing animations and other styles remain the same */
+/* Animations */
 @keyframes fadeIn {
   0% { opacity: 0; }
   100% { opacity: 1; }
@@ -58,4 +57,14 @@ body {
 
 .animate-fade-in {
   animation: fadeIn 0.8s ease-in-out forwards;
+}
+
+/* Button hover effect */
+button.teal-glow:hover {
+  box-shadow: 0 0 15px rgba(0, 146, 169, 0.5);
+}
+
+/* Subtle blue gradient background */
+.blue-gradient {
+  background: linear-gradient(109.6deg, rgba(223, 234, 247, 1) 11.2%, rgba(244, 248, 252, 1) 91.1%);
 }

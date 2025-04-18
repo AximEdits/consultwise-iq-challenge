@@ -98,7 +98,7 @@ const IQTestContainer: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-consultwise-light relative overflow-hidden">
+    <div className="min-h-screen flex flex-col bg-white relative overflow-hidden">
       {currentStep === "test" && (
         <div className="fixed top-4 right-4 z-50">
           <TestTimer 
@@ -125,7 +125,7 @@ const IQTestContainer: React.FC = () => {
           <div className="flex justify-center mt-6">
             <Button 
               onClick={handleViewResults} 
-              className="bg-consultwise-primary hover:bg-consultwise-secondary"
+              className="bg-[#0092a9] hover:bg-[#0092a9]/80"
             >
               View Your Results
             </Button>
