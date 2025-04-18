@@ -26,7 +26,8 @@ const IQTestContainer: React.FC = () => {
   // Handle submission completion
   const handleTestCompletion = async () => {
     console.log("Starting test completion process");
-    await handleSubmitTest();
+    console.log("Email settings:", { sendFullAnswers });
+    await handleSubmitTest(sendFullAnswers);
     console.log("Test submission process completed");
   };
 

@@ -1,4 +1,3 @@
-
 import { TestSubmission, Question } from "@/types/iq-test";
 import { iqQuestions } from "@/data/iq-questions";
 import { eqQuestions } from "@/data/eq-questions";
@@ -32,35 +31,48 @@ IQ Assessment: ${iqScore.score}/${iqScore.total} (${iqPercentage}%)
 EQ Assessment: ${eqScore.score}/${eqScore.total} (${eqPercentage}%)
 Cultural Assessment: ${culturalScore.score}/${culturalScore.total} (${culturalPercentage}%)
 
-Detailed Answers:
-${formattedAnswers}
+${fullAnswers ? `Detailed Answers:\n${formattedAnswers}` : 'Detailed answers not included.'}
 `;
 
   console.log("Sending results to Formspree...");
   console.log("Form endpoint: https://formspree.io/f/mvgknjap");
   
-  // Include more direct debugging info
+  // Create a simple payload that's easy for Formspree to handle
   const payload = {
-    subject: `Assessment Results for ${submission.candidate.name} (${submission.candidate.role})`,
+    _subject: `Assessment Results for ${submission.candidate.name} (${submission.candidate.role})`,
     name: submission.candidate.name,
-    age: submission.candidate.age,
+    email: "results@assessment-app.com", // Add a sender email to help with delivery
+    message: resultsSummary,
     role: submission.candidate.role,
-    resultsSummary: resultsSummary,
-    answers: formattedAnswers,
-    fullAnswers: true,
+    score: `${submission.score}/${Object.keys(submission.answers).length} (${totalPercentage}%)`,
     submittedAt: submission.submittedAt
   };
   
-  console.log("Email payload:", JSON.stringify(payload));
+  console.log("Email payload:", JSON.stringify(payload, null, 2));
   
-  return fetch("https://formspree.io/f/mvgknjap", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Accept": "application/json"
-    },
-    body: JSON.stringify(payload),
-  });
+  try {
+    const response = await fetch("https://formspree.io/f/mvgknjap", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(payload),
+    });
+    
+    console.log("Response status:", response.status);
+    
+    if (response.ok) {
+      console.log("Email sent successfully!");
+    } else {
+      console.error("Failed to send email:", await response.text());
+    }
+    
+    return response;
+  } catch (error) {
+    console.error("Error sending email:", error);
+    throw error;
+  }
 };
 
 const calculateSectionScore = (answers: Record<number, number | string>, questions: Question[]) => {
