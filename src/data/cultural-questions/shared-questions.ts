@@ -14,6 +14,7 @@ export const sharedCulturalQuestions: Question[] = [
       "While I recognize the importance of social media presence, I would prefer to contribute to the company's success through other means that do not involve public-facing content",
       "I believe my strengths lie outside of social media participation, and I would be more comfortable focusing on non-public aspects of my role"
     ],
+    correctAnswer: 1, // B is the correct answer (index 1)
     forRoles: ['Executive', 'Lead', 'Manager']
   },
   {
@@ -27,6 +28,7 @@ export const sharedCulturalQuestions: Question[] = [
       "I would be open to participating, provided I have clear communication and preparation to ensure alignment with the company's vision",
       "I would eagerly participate, recognizing the opportunity to enhance both my personal brand and the company's reputation through authentic engagement"
     ],
+    correctAnswer: 3, // D is the correct answer (index 3)
     forRoles: ['Executive', 'Lead', 'Manager']
   },
   

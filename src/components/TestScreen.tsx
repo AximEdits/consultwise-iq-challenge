@@ -102,6 +102,11 @@ const TestScreen: React.FC<TestScreenProps> = ({
     }
   };
 
+  const getWordCount = (text: string) => {
+    if (!text || text.trim() === '') return 0;
+    return text.trim().split(/\s+/).length;
+  };
+
   if (!currentQuestion) {
     return <div>Loading...</div>;
   }
@@ -168,6 +173,15 @@ const TestScreen: React.FC<TestScreenProps> = ({
                 onChange={handleTextChange}
                 className="min-h-[150px] border-consultwise-primary/20 focus:border-consultwise-primary"
               />
+              <div className="text-xs text-gray-500 flex justify-end">
+                <span className={`${
+                  getWordCount(textAnswer) < 30 || getWordCount(textAnswer) > 100 
+                    ? "text-yellow-600" 
+                    : "text-green-600"
+                }`}>
+                  {getWordCount(textAnswer)} words
+                </span>
+              </div>
             </div>
           )}
         </CardContent>

@@ -64,20 +64,54 @@ export const useTestState = () => {
     }));
   };
 
-  const calculateScore = (): number => {
-    let calculatedScore = 0;
+  const calculateScores = () => {
+    let totalScore = 0;
+    let iqScore = 0;
+    let eqScore = 0;
+    let culturalScore = 0;
     
-    allQuestions.forEach(question => {
+    // Calculate IQ score
+    iqQuestions.forEach(question => {
       const userAnswer = answers[question.id];
       if (typeof userAnswer === 'number' && 
           question.responseType === 'multiple-choice' && 
           question.correctAnswer !== undefined &&
           question.correctAnswer === userAnswer) {
-        calculatedScore++;
+        totalScore++;
+        iqScore++;
       }
     });
     
-    return calculatedScore;
+    // Calculate EQ score
+    eqQuestions.forEach(question => {
+      const userAnswer = answers[question.id];
+      if (typeof userAnswer === 'number' && 
+          question.responseType === 'multiple-choice' && 
+          question.correctAnswer !== undefined &&
+          question.correctAnswer === userAnswer) {
+        totalScore++;
+        eqScore++;
+      }
+    });
+    
+    // Calculate Cultural score
+    culturalQuestions.forEach(question => {
+      const userAnswer = answers[question.id];
+      if (typeof userAnswer === 'number' && 
+          question.responseType === 'multiple-choice' && 
+          question.correctAnswer !== undefined &&
+          question.correctAnswer === userAnswer) {
+        totalScore++;
+        culturalScore++;
+      }
+    });
+    
+    return {
+      totalScore,
+      iqScore,
+      eqScore,
+      culturalScore
+    };
   };
 
   const handleSendFullAnswersChange = (value: boolean) => {
@@ -86,13 +120,12 @@ export const useTestState = () => {
 
   const handleSubmitTest = async () => {
     setTimerActive(false);
-    const calculatedScore = calculateScore();
-    const iqQuestionCount = iqQuestions.length;
+    const { totalScore, iqScore, eqScore, culturalScore } = calculateScores();
     
     const submission: TestSubmission = {
       candidate,
       answers,
-      score: calculatedScore,
+      score: totalScore,
       submittedAt: new Date().toISOString(),
     };
 
@@ -106,10 +139,14 @@ export const useTestState = () => {
           candidate_age: candidate.age,
           candidate_role: candidate.role,
           answers: answers,
-          score: calculatedScore,
+          score: totalScore,
           total_questions: allQuestions.length,
-          iq_score: calculatedScore,
-          iq_questions: iqQuestionCount
+          iq_score: iqScore,
+          iq_questions: iqQuestions.length,
+          eq_score: eqScore, 
+          eq_questions: eqQuestions.length,
+          cultural_score: culturalScore,
+          cultural_questions: culturalQuestions.filter(q => q.forRoles?.includes(candidate.role)).length
         });
 
       if (supabaseError) {
