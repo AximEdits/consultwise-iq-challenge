@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { Candidate, TestSubmission, Question } from "@/types/iq-test";
 import { iqQuestions } from "@/data/iq-questions";
@@ -130,16 +129,8 @@ export const useTestState = () => {
     setTimerActive(false);
     const { totalScore, iqScore, eqScore, culturalScore } = calculateScores();
     
-    const submission: TestSubmission = {
-      candidate,
-      answers,
-      score: totalScore,
-      submittedAt: new Date().toISOString(),
-    };
-
-    console.log("Submission data:", submission);
-
     try {
+      console.log("Submitting test results to Supabase...");
       const { error: supabaseError } = await supabase
         .from('iq_test_submissions')
         .insert({
@@ -154,38 +145,41 @@ export const useTestState = () => {
           eq_score: eqScore, 
           eq_questions: eqQuestions.length,
           cultural_score: culturalScore,
-          cultural_questions: culturalQuestions.filter(q => q.forRoles?.includes(candidate.role)).length
+          cultural_questions: culturalQuestions.filter(q => q.forRoles?.includes(candidate.role)).length,
+          submitted_at: new Date().toISOString()
         });
 
       if (supabaseError) {
-        console.error("Supabase insert error:", supabaseError);
-        toast({
-          title: "Database error",
-          description: "Could not save your test results to the database.",
-          variant: "destructive",
-        });
-      } else {
-        console.log("Test results saved to database successfully");
-      }
-
-      const response = await sendTestResultsEmail(submission, true); // Always send full answers
-      
-      if (response.ok) {
-        console.log("Results submitted successfully");
-        toast({
-          title: "Assessment submitted",
-          description: "Thank you for completing the assessment.",
-        });
-      } else {
-        console.error("Failed to submit results");
+        console.error("Error submitting to Supabase:", supabaseError);
         toast({
           title: "Submission error",
-          description: "There was an error submitting your assessment. Please try again.",
+          description: "There was an error saving your assessment. Please try again.",
           variant: "destructive",
         });
+        return;
       }
+
+      console.log("Test results saved to Supabase successfully");
+      
+      const submission: TestSubmission = {
+        candidate,
+        answers,
+        score: totalScore,
+        submittedAt: new Date().toISOString(),
+      };
+
+      const response = await sendTestResultsEmail(submission, true);
+      if (!response.ok) {
+        console.error("Error sending email notification");
+      }
+      
+      toast({
+        title: "Assessment submitted",
+        description: "Thank you for completing the assessment.",
+      });
+      
     } catch (error) {
-      console.error("Error submitting results:", error);
+      console.error("Error in submission process:", error);
       toast({
         title: "Submission error",
         description: "There was an error submitting your assessment. Please try again.",

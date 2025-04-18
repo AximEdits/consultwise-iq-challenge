@@ -1,12 +1,10 @@
 
-import React, { useState } from "react";
+import React from "react";
 import StartScreen from "./StartScreen";
 import TestScreen from "./TestScreen";
 import ThankYouScreen from "./ThankYouScreen";
 import TestTimer from "./TestTimer";
-import LatestSubmission from "./LatestSubmission";
 import { useTestState } from "@/hooks/useTestState";
-import { Button } from "./ui/button";
 
 const IQTestContainer: React.FC = () => {
   const {
@@ -20,7 +18,6 @@ const IQTestContainer: React.FC = () => {
     handleAnswer,
     handleSubmitTest,
   } = useTestState();
-  const [showLatestSubmission, setShowLatestSubmission] = useState(false);
 
   return (
     <div className="min-h-screen flex flex-col bg-white relative overflow-hidden">
@@ -34,19 +31,7 @@ const IQTestContainer: React.FC = () => {
       )}
       
       {currentStep === "start" && (
-        <>
-          <StartScreen onStart={handleStartTest} />
-          <div className="fixed bottom-4 right-4">
-            <Button 
-              variant="outline" 
-              onClick={() => setShowLatestSubmission(!showLatestSubmission)}
-              className="text-xs"
-            >
-              {showLatestSubmission ? 'Hide Last Submission' : 'Show Last Submission'}
-            </Button>
-          </div>
-          {showLatestSubmission && <LatestSubmission />}
-        </>
+        <StartScreen onStart={handleStartTest} />
       )}
       
       {currentStep === "test" && allQuestions.length > 0 && (
@@ -61,15 +46,6 @@ const IQTestContainer: React.FC = () => {
       {currentStep === "thankyou" && (
         <div className="container mx-auto px-4 py-8">
           <ThankYouScreen />
-          <div className="mt-8 flex justify-center">
-            <Button 
-              variant="outline" 
-              onClick={() => setShowLatestSubmission(!showLatestSubmission)}
-            >
-              {showLatestSubmission ? 'Hide Submission Details' : 'View Submission Details'}
-            </Button>
-          </div>
-          {showLatestSubmission && <LatestSubmission />}
         </div>
       )}
     </div>
