@@ -1,4 +1,3 @@
-
 import { TestSubmission, Question } from "@/types/iq-test";
 import { iqQuestions } from "@/data/iq-questions";
 import { eqQuestions } from "@/data/eq-questions";
@@ -6,7 +5,7 @@ import { culturalQuestions } from "@/data/cultural-questions";
 
 export const sendTestResultsEmail = async (
   submission: TestSubmission,
-  fullAnswers: boolean = true // Default changed to true to always send full answers
+  fullAnswers: boolean = true
 ): Promise<Response> => {
   // Calculate separate scores for IQ, EQ, and Cultural questions
   const iqScore = calculateSectionScore(submission.answers, iqQuestions);
@@ -22,13 +21,21 @@ export const sendTestResultsEmail = async (
   const culturalPercentage = Math.round((culturalScore.score / culturalScore.total) * 100) || 0;
   const totalPercentage = Math.round((submission.score / Object.keys(submission.answers).length) * 100) || 0;
   
-  // Create summary of results
+  // Create detailed summary of results
   const resultsSummary = `
+Test Results for ${submission.candidate.name}
+Role: ${submission.candidate.role}
+Age: ${submission.candidate.age}
+Submitted at: ${submission.submittedAt}
+
 Overall Score: ${submission.score}/${Object.keys(submission.answers).length} (${totalPercentage}%)
 IQ Assessment: ${iqScore.score}/${iqScore.total} (${iqPercentage}%)
 EQ Assessment: ${eqScore.score}/${eqScore.total} (${eqPercentage}%)
 Cultural Assessment: ${culturalScore.score}/${culturalScore.total} (${culturalPercentage}%)
-  `;
+
+Detailed Answers:
+${formattedAnswers}
+`;
   
   return await fetch("https://formspree.io/f/mvgknjap", {
     method: "POST",
@@ -42,7 +49,7 @@ Cultural Assessment: ${culturalScore.score}/${culturalScore.total} (${culturalPe
       role: submission.candidate.role,
       resultsSummary: resultsSummary,
       answers: formattedAnswers,
-      fullAnswers: true, // Always set to true
+      fullAnswers: true,
       submittedAt: submission.submittedAt
     }),
   });
