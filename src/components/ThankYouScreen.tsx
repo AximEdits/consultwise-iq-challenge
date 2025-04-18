@@ -19,11 +19,8 @@ const ThankYouScreen: React.FC = () => {
           <p className="text-gray-700 mb-6">
             Thank you for completing the assessment. Your responses have been submitted successfully.
           </p>
-          <p className="text-gray-600 mb-4">
+          <p className="text-gray-600">
             Your results have been sent to our team for review and you will be contacted about next steps in the process.
-          </p>
-          <p className="text-gray-500 text-sm">
-            You can click "View Your Results" below to see a summary of your performance.
           </p>
         </CardContent>
       </Card>
