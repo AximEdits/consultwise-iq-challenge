@@ -19,6 +19,14 @@ const IQTestContainer: React.FC = () => {
     handleSubmitTest,
   } = useTestState();
 
+  // Handle submission completion
+  const handleTestCompletion = async () => {
+    const success = await handleSubmitTest();
+    if (success) {
+      console.log("Test submitted successfully");
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-white relative overflow-hidden">
       {currentStep === "test" && (
@@ -39,7 +47,7 @@ const IQTestContainer: React.FC = () => {
           questions={allQuestions} 
           answers={answers}
           onAnswer={handleAnswer}
-          onSubmit={handleSubmitTest}
+          onSubmit={handleTestCompletion}
         />
       )}
       

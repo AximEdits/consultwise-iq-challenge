@@ -1,4 +1,3 @@
-
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { sendTestResultsEmail } from "@/utils/email-utils";
@@ -13,9 +12,11 @@ export const useTestSubmission = () => {
     allQuestions: any[]
   ) => {
     try {
-      console.log("Submitting test results to Supabase...");
+      console.log("Starting test submission process...");
       const totalScore = calculateTotalScore(answers, allQuestions);
       
+      // Save to Supabase
+      console.log("Saving to Supabase...");
       const { error: supabaseError } = await supabase
         .from('iq_test_submissions')
         .insert({
@@ -27,20 +28,18 @@ export const useTestSubmission = () => {
           total_questions: allQuestions.length,
           iq_score: totalScore.iqScore,
           iq_questions: totalScore.iqQuestions,
-          eq_score: totalScore.eqScore,
-          eq_questions: totalScore.eqQuestions,
-          cultural_score: totalScore.culturalScore,
-          cultural_questions: totalScore.culturalQuestions,
           submitted_at: new Date().toISOString()
         });
 
       if (supabaseError) {
-        console.error("Error submitting to Supabase:", supabaseError);
-        throw new Error("Failed to save assessment");
+        console.error("Supabase submission error:", supabaseError);
+        throw new Error("Failed to save test results");
       }
-
-      console.log("Test results saved to Supabase successfully");
       
+      console.log("Successfully saved to Supabase");
+
+      // Send email with results
+      console.log("Sending email notification...");
       const submission: TestSubmission = {
         candidate,
         answers,
@@ -48,22 +47,29 @@ export const useTestSubmission = () => {
         submittedAt: new Date().toISOString(),
       };
 
-      const response = await sendTestResultsEmail(submission, true);
-      if (!response.ok) {
-        console.error("Error sending email notification");
+      const emailResponse = await sendTestResultsEmail(submission, true);
+      if (!emailResponse.ok) {
+        console.error("Email sending failed:", await emailResponse.text());
+        toast({
+          title: "Email Notification Issue",
+          description: "Your results were saved but there was an issue sending the email notification.",
+          variant: "destructive",
+        });
+      } else {
+        console.log("Email sent successfully");
       }
       
       toast({
-        title: "Assessment submitted",
-        description: "Thank you for completing the assessment.",
+        title: "Test Submitted Successfully",
+        description: "Your assessment has been completed and results have been recorded.",
       });
       
       return true;
     } catch (error) {
       console.error("Error in submission process:", error);
       toast({
-        title: "Submission error",
-        description: "There was an error submitting your assessment. Please try again.",
+        title: "Submission Error",
+        description: "There was an error submitting your test. Please try again.",
         variant: "destructive",
       });
       return false;
