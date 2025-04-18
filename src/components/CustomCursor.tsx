@@ -34,7 +34,10 @@ const CustomCursor: React.FC = () => {
       className={`custom-cursor ${isHovering ? 'hovering' : ''}`}
       style={{ 
         left: `${position.x}px`, 
-        top: `${position.y}px` 
+        top: `${position.y}px`,
+        opacity: '0.3', // Make cursor more transparent
+        width: '12px', // Reduce size
+        height: '12px' // Reduce size
       }} 
     />
   );

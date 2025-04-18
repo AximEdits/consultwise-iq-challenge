@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { Candidate, TestSubmission, Question } from "@/types/iq-test";
 import { iqQuestions } from "@/data/iq-questions";
@@ -12,7 +11,7 @@ export const useTestState = () => {
   const [currentStep, setCurrentStep] = useState<"start" | "test" | "thankyou">("start");
   const [candidate, setCandidate] = useState<Candidate>({ name: "", age: 0, role: "Executive" });
   const [answers, setAnswers] = useState<Record<number, number | string>>({});
-  const [timeRemaining, setTimeRemaining] = useState<number>(45 * 60); // 45 minutes in seconds
+  const [timeRemaining, setTimeRemaining] = useState<number>(30 * 60); // Changed to 30 minutes
   const [timerActive, setTimerActive] = useState<boolean>(false);
   const [allQuestions, setAllQuestions] = useState<Question[]>([]);
   const [sendFullAnswers, setSendFullAnswers] = useState<boolean>(true);
@@ -192,7 +191,7 @@ export const useTestState = () => {
     setCurrentStep("start");
     setAnswers({});
     setCandidate({ name: "", age: 0, role: "Executive" });
-    setTimeRemaining(45 * 60); // Reset to 45 minutes
+    setTimeRemaining(30 * 60); // Reset to 30 minutes
     setTimerActive(false);
   };
 

@@ -79,18 +79,17 @@ body {
 
 .custom-cursor {
   position: fixed;
-  width: 20px;
-  height: 20px;
   border-radius: 50%;
-  background-color: #8E9196; /* Neutral Gray cursor */
+  background-color: #8E9196; 
   pointer-events: none;
   z-index: 9999;
   transform: translate(-50%, -50%);
-  transition: transform 0.1s ease-out, width 0.1s, height 0.1s;
+  transition: transform 0.05s ease-out, width 0.05s, height 0.05s;
+  box-shadow: 0 0 5px rgba(142, 145, 150, 0.3); /* Soft glow effect */
 }
 
 .custom-cursor.hovering {
-  width: 40px;
-  height: 40px;
-  background-color: rgba(142, 145, 150, 0.5); /* Semi-transparent when hovering */
+  width: 24px;
+  height: 24px;
+  background-color: rgba(142, 145, 150, 0.3);
 }
