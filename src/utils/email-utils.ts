@@ -1,3 +1,4 @@
+
 import { TestSubmission, Question } from "@/types/iq-test";
 import { iqQuestions } from "@/data/iq-questions";
 import { eqQuestions } from "@/data/eq-questions";
@@ -11,7 +12,7 @@ export const sendTestResultsEmail = async (
   const eqScore = calculateSectionScore(submission.answers, eqQuestions);
   const culturalScore = calculateSectionScore(submission.answers, culturalQuestions);
   
-  const formattedAnswers = formatAnswers(submission.answers, true);
+  const formattedAnswers = formatAnswers(submission.answers, fullAnswers);
   
   const iqPercentage = Math.round((iqScore.score / iqScore.total) * 100) || 0;
   const eqPercentage = Math.round((eqScore.score / eqScore.total) * 100) || 0;
@@ -36,22 +37,29 @@ ${formattedAnswers}
 `;
 
   console.log("Sending results to Formspree...");
+  console.log("Form endpoint: https://formspree.io/f/mvgknjap");
+  
+  // Include more direct debugging info
+  const payload = {
+    subject: `Assessment Results for ${submission.candidate.name} (${submission.candidate.role})`,
+    name: submission.candidate.name,
+    age: submission.candidate.age,
+    role: submission.candidate.role,
+    resultsSummary: resultsSummary,
+    answers: formattedAnswers,
+    fullAnswers: true,
+    submittedAt: submission.submittedAt
+  };
+  
+  console.log("Email payload:", JSON.stringify(payload));
   
   return fetch("https://formspree.io/f/mvgknjap", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      "Accept": "application/json"
     },
-    body: JSON.stringify({
-      subject: `Assessment Results for ${submission.candidate.name} (${submission.candidate.role})`,
-      name: submission.candidate.name,
-      age: submission.candidate.age,
-      role: submission.candidate.role,
-      resultsSummary: resultsSummary,
-      answers: formattedAnswers,
-      fullAnswers: true,
-      submittedAt: submission.submittedAt
-    }),
+    body: JSON.stringify(payload),
   });
 };
 

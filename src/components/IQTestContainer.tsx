@@ -5,8 +5,12 @@ import TestScreen from "./TestScreen";
 import ThankYouScreen from "./ThankYouScreen";
 import TestTimer from "./TestTimer";
 import { useTestState } from "@/hooks/useTestState";
+import EmailSettings from "./EmailSettings";
+import { useState } from "react";
 
 const IQTestContainer: React.FC = () => {
+  const [sendFullAnswers, setSendFullAnswers] = useState(true);
+  
   const {
     currentStep,
     candidate,
@@ -21,9 +25,8 @@ const IQTestContainer: React.FC = () => {
 
   // Handle submission completion
   const handleTestCompletion = async () => {
-    // The error occurs here because handleSubmitTest might not return a boolean
+    console.log("Starting test completion process");
     await handleSubmitTest();
-    // Removed the conditional check that was causing the TypeScript error
     console.log("Test submission process completed");
   };
 
@@ -43,12 +46,20 @@ const IQTestContainer: React.FC = () => {
       )}
       
       {currentStep === "test" && allQuestions.length > 0 && (
-        <TestScreen 
-          questions={allQuestions} 
-          answers={answers}
-          onAnswer={handleAnswer}
-          onSubmit={handleTestCompletion}
-        />
+        <>
+          <div className="container mx-auto px-4">
+            <EmailSettings 
+              sendFullAnswers={sendFullAnswers} 
+              onChange={setSendFullAnswers} 
+            />
+          </div>
+          <TestScreen 
+            questions={allQuestions} 
+            answers={answers}
+            onAnswer={handleAnswer}
+            onSubmit={handleTestCompletion}
+          />
+        </>
       )}
       
       {currentStep === "thankyou" && (

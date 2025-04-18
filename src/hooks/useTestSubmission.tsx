@@ -1,3 +1,4 @@
+
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { sendTestResultsEmail } from "@/utils/email-utils";
@@ -47,16 +48,36 @@ export const useTestSubmission = () => {
         submittedAt: new Date().toISOString(),
       };
 
-      const emailResponse = await sendTestResultsEmail(submission, true);
-      if (!emailResponse.ok) {
-        console.error("Email sending failed:", await emailResponse.text());
+      // Debug the submission data
+      console.log("Email submission data:", JSON.stringify(submission));
+
+      try {
+        const emailResponse = await sendTestResultsEmail(submission, true);
+        console.log("Email API response:", emailResponse);
+        
+        if (!emailResponse.ok) {
+          const errorText = await emailResponse.text();
+          console.error("Email sending failed:", errorText);
+          toast({
+            title: "Email Notification Issue",
+            description: "Your results were saved but there was an issue sending the email notification.",
+            variant: "destructive",
+          });
+        } else {
+          const responseData = await emailResponse.json();
+          console.log("Email sent successfully:", responseData);
+          toast({
+            title: "Test Submitted Successfully",
+            description: "Your assessment has been completed and results have been sent via email.",
+          });
+        }
+      } catch (emailError) {
+        console.error("Exception in email sending:", emailError);
         toast({
-          title: "Email Notification Issue",
-          description: "Your results were saved but there was an issue sending the email notification.",
+          title: "Email Notification Error",
+          description: "Your results were saved but we couldn't send the email notification.",
           variant: "destructive",
         });
-      } else {
-        console.log("Email sent successfully");
       }
       
       toast({
