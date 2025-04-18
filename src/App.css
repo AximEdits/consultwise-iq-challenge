@@ -41,28 +41,16 @@
   color: #888;
 }
 
-/* Global cursor styles */
-html {
-  cursor: auto;
-}
+/* Removed all custom cursor related CSS */
 
 body {
   overflow-x: hidden;
   background-color: #f5f9fa;
   background-image: linear-gradient(135deg, #f5f9fa 0%, #d9f0f5 100%);
+  cursor: default; /* Restored default cursor */
 }
 
-/* Reset cursor styles to default */
-button, 
-a,
-input,
-select,
-textarea,
-label {
-  cursor: auto;
-}
-
-/* Animation for fade-in effect */
+/* Existing animations and other styles remain the same */
 @keyframes fadeIn {
   0% { opacity: 0; }
   100% { opacity: 1; }
@@ -70,26 +58,4 @@ label {
 
 .animate-fade-in {
   animation: fadeIn 0.8s ease-in-out forwards;
-}
-
-/* Custom Cursor Styles */
-body {
-  cursor: none; /* Hide default cursor */
-}
-
-.custom-cursor {
-  position: fixed;
-  border-radius: 50%;
-  background-color: #8E9196; 
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  transition: transform 0.05s ease-out, width 0.05s, height 0.05s;
-  box-shadow: 0 0 5px rgba(142, 145, 150, 0.3); /* Soft glow effect */
-}
-
-.custom-cursor.hovering {
-  width: 24px;
-  height: 24px;
-  background-color: rgba(142, 145, 150, 0.3);
 }

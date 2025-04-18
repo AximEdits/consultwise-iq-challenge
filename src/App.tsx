@@ -5,13 +5,13 @@ import { Toaster } from "@/components/ui/toaster";
 import Index from "@/pages/Index";
 import NotFound from "@/pages/NotFound";
 import AnswerSheetPage from "@/pages/AnswerSheetPage";
-import CustomCursor from "@/components/CustomCursor";
+// Removed CustomCursor import
 import "./App.css";
 
 function App() {
   return (
     <Router>
-      <CustomCursor />
+      {/* Removed CustomCursor component */}
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/answers" element={<AnswerSheetPage />} />
