@@ -17,9 +17,9 @@ export const useTestState = () => {
     setTimerActive(true);
   };
 
-  const handleSubmitTest = async () => {
+  const handleSubmitTest = async (sendFullAnswers: boolean = true) => {
     setTimerActive(false);
-    const success = await submitTest(candidate, answers, allQuestions);
+    const success = await submitTest(candidate, answers, allQuestions, sendFullAnswers);
     if (success) {
       setCurrentStep("thankyou");
     }

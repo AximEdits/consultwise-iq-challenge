@@ -10,10 +10,12 @@ export const useTestSubmission = () => {
   const submitTest = async (
     candidate: Candidate,
     answers: Record<number, number | string>,
-    allQuestions: any[]
+    allQuestions: any[],
+    sendFullAnswers: boolean = true
   ) => {
     try {
       console.log("Starting test submission process...");
+      console.log("Will send full answers:", sendFullAnswers);
       const totalScore = calculateTotalScore(answers, allQuestions);
       
       // Save to Supabase
@@ -52,7 +54,7 @@ export const useTestSubmission = () => {
       console.log("Email submission data:", JSON.stringify(submission));
 
       try {
-        const emailResponse = await sendTestResultsEmail(submission, true);
+        const emailResponse = await sendTestResultsEmail(submission, sendFullAnswers);
         console.log("Email API response:", emailResponse);
         
         if (!emailResponse.ok) {
