@@ -37,20 +37,28 @@ ${fullAnswers ? `Detailed Answers:\n${formattedAnswers}` : 'Detailed answers not
   console.log("Sending results to Formspree...");
   console.log("Form endpoint: https://formspree.io/f/mvgknjap");
   
-  // Create a simple payload that's easy for Formspree to handle
+  // Create a payload in a format that works better with Formspree
   const payload = {
     _subject: `Assessment Results for ${submission.candidate.name} (${submission.candidate.role})`,
     name: submission.candidate.name,
-    email: "results@assessment-app.com", // Add a sender email to help with delivery
+    email: "results@assessment-app.com", // Consider changing to your actual email
     message: resultsSummary,
     role: submission.candidate.role,
     score: `${submission.score}/${Object.keys(submission.answers).length} (${totalPercentage}%)`,
-    submittedAt: submission.submittedAt
+    submittedAt: submission.submittedAt,
+    // Adding candidate's email if available can help with delivery
+    candidate_email: submission.candidate.email || "no-email-provided@example.com"
   };
   
   console.log("Email payload:", JSON.stringify(payload, null, 2));
   
   try {
+    // Log the complete request details
+    console.log("Making Formspree request with headers:", {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    });
+    
     const response = await fetch("https://formspree.io/f/mvgknjap", {
       method: "POST",
       headers: {
@@ -60,18 +68,36 @@ ${fullAnswers ? `Detailed Answers:\n${formattedAnswers}` : 'Detailed answers not
       body: JSON.stringify(payload),
     });
     
-    console.log("Response status:", response.status);
+    console.log("Formspree response status:", response.status);
+    console.log("Formspree response status text:", response.statusText);
     
-    if (response.ok) {
-      console.log("Email sent successfully!");
-    } else {
-      console.error("Failed to send email:", await response.text());
+    // Get more detailed response info
+    const responseText = await response.text();
+    console.log("Formspree response body:", responseText);
+    
+    let responseJson;
+    try {
+      responseJson = JSON.parse(responseText);
+      console.log("Formspree response JSON:", responseJson);
+    } catch (e) {
+      console.log("Response is not JSON format");
     }
     
-    return response;
+    // Create a new response object since we already consumed the body
+    return new Response(responseText, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: response.headers
+    });
   } catch (error) {
-    console.error("Error sending email:", error);
-    throw error;
+    console.error("Network error sending email:", error);
+    return new Response(JSON.stringify({ 
+      error: true, 
+      message: error.message || "Network error sending email" 
+    }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" }
+    });
   }
 };
 

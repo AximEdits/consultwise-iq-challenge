@@ -57,17 +57,28 @@ export const useTestSubmission = () => {
         const emailResponse = await sendTestResultsEmail(submission, sendFullAnswers);
         console.log("Email API response:", emailResponse);
         
+        // Detailed response logging
         if (!emailResponse.ok) {
           const errorText = await emailResponse.text();
           console.error("Email sending failed:", errorText);
+          console.error("Email status code:", emailResponse.status);
+          console.error("Email status text:", emailResponse.statusText);
+          
           toast({
             title: "Email Notification Issue",
-            description: "Your results were saved but there was an issue sending the email notification.",
+            description: `Your results were saved but there was an issue sending the email notification. Status: ${emailResponse.status}`,
             variant: "destructive",
           });
         } else {
-          const responseData = await emailResponse.json();
-          console.log("Email sent successfully:", responseData);
+          let responseData;
+          try {
+            responseData = await emailResponse.json();
+            console.log("Email sent successfully:", responseData);
+          } catch (e) {
+            const responseText = await emailResponse.text();
+            console.log("Email response is not JSON:", responseText);
+          }
+          
           toast({
             title: "Test Submitted Successfully",
             description: "Your assessment has been completed and results have been sent via email.",
@@ -77,16 +88,13 @@ export const useTestSubmission = () => {
         console.error("Exception in email sending:", emailError);
         toast({
           title: "Email Notification Error",
-          description: "Your results were saved but we couldn't send the email notification.",
+          description: `Your results were saved but we couldn't send the email notification: ${emailError.message}`,
           variant: "destructive",
         });
       }
       
-      toast({
-        title: "Test Submitted Successfully",
-        description: "Your assessment has been completed and results have been recorded.",
-      });
-      
+      // We already show a toast above, so remove this duplicate toast
+      // to avoid confusion when there's an email sending error
       return true;
     } catch (error) {
       console.error("Error in submission process:", error);
