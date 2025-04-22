@@ -15,6 +15,7 @@ export interface Candidate {
   name: string;
   age: number;
   role: Role;
+  email?: string;
 }
 
 export interface TestSubmission {

@@ -16,6 +16,7 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart }) => {
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
   const [role, setRole] = useState<Role | "">("");
+  const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
 
@@ -39,7 +40,12 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart }) => {
       return;
     }
 
-    onStart({ name: name.trim(), age: ageValue, role: role as Role });
+    onStart({ 
+      name: name.trim(), 
+      age: ageValue, 
+      role: role as Role,
+      email: email.trim() || undefined
+    });
   };
 
   return (
@@ -78,6 +84,17 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart }) => {
                   placeholder="Enter your full name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
+                  className="border-consultwise-primary/20 focus:border-consultwise-primary"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="email">Email (optional)</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="Enter your email address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   className="border-consultwise-primary/20 focus:border-consultwise-primary"
                 />
               </div>

@@ -1,3 +1,4 @@
+
 import { TestSubmission, Question } from "@/types/iq-test";
 import { iqQuestions } from "@/data/iq-questions";
 import { eqQuestions } from "@/data/eq-questions";
@@ -46,7 +47,7 @@ ${fullAnswers ? `Detailed Answers:\n${formattedAnswers}` : 'Detailed answers not
     role: submission.candidate.role,
     score: `${submission.score}/${Object.keys(submission.answers).length} (${totalPercentage}%)`,
     submittedAt: submission.submittedAt,
-    // Adding candidate's email if available can help with delivery
+    // Using candidate's email if available, or a fallback
     candidate_email: submission.candidate.email || "no-email-provided@example.com"
   };
   

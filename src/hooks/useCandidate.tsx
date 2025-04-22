@@ -6,7 +6,8 @@ export const useCandidate = () => {
   const [candidate, setCandidate] = useState<Candidate>({ 
     name: "", 
     age: 0, 
-    role: "Executive" 
+    role: "Executive",
+    email: undefined
   });
 
   return {
